@@ -1,0 +1,18 @@
+# Specialist-package benchmarks (R 4.4 + CRAN packages). NOT yet run on GitHub: the developer could not trigger it. Review before enabling.
+name: metalab-benchmarks
+on: { workflow_dispatch: {}, schedule: [{ cron: "0 5 * * 1" }] }
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: metalab-academy } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: "4.4.3" }
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libglpk-dev
+      - run: Rscript -e 'install.packages(c("metafor","metadat","meta","netmeta","mada","bayesmeta","dosresmeta","metasens","clubSandwich","lme4","ape","jsonlite"), repos="https://cloud.r-project.org")'
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt pytest
+      - run: Rscript validation/make_reference.R && Rscript validation/make_reference_v04.R && Rscript validation/make_reference_v05.R
+      - run: python -m pytest -q tests/test_validation_r.py tests/test_advanced_r.py tests/test_advanced2_r.py tests/test_vs_specialists.py

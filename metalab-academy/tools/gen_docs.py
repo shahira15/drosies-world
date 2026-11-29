@@ -39,3 +39,6 @@ for x in fj["features"]:
     if x["id"] == "academy.lessons":
         x["evidence"] = f"{c['drafted']} of {c['total']} registered modules have lessons (see CURRICULUM_MAP.md). AI-drafted; numeric content machine-checked; R snippets executed in tests; {claims.summary()['total']} claims tracked ({claims.summary()['human_reviewed']} human-reviewed, {claims.summary()['unverified']} unverified)"
 (ROOT / "features.json").write_text(json.dumps(fj, indent=1))
+
+from metalab import method_register as _MR
+(ROOT / "STATISTICAL_METHODS_REGISTER.md").write_text(_MR.to_markdown())

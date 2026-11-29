@@ -180,7 +180,7 @@ def wizard(design, outcome, k, dependence, objective, comparable):
         rec["not_supported"].append("HSROC/SROC curves, comparisons of tests and covariate models are NOT implemented: use mada with a statistician (validation/external_workflows/02_mada_dta.R)."); return rec
     if design == "network of several interventions":
         rec["review_types"] = ["Systematic review with network meta-analysis (PRISMA-NMA)"]; rec["measures"] = ["Choose per outcome (e.g. log OR); ranking direction must be stated"]; rec["lessons"] += [42, 38, 52]
-        rec["available"].append("Contrast-based NMA (common/random effects, multi-arm), league table, P-scores (Statistics Lab > Advanced methods II); benchmarked vs metafor rma.mv, NOT netmeta.")
+        rec["available"].append("Contrast-based NMA (common/random effects, multi-arm), league table, P-scores (Statistics Lab > Advanced methods II); benchmarked vs netmeta 3.6.1 and metafor rma.mv (random and common effects, league table, P-scores).")
         rec["not_supported"].append("Node-splitting / design-by-treatment inconsistency tests and component NMA are NOT implemented: use netmeta (validation/external_workflows/01_netmeta.R).")
         rec["cautions"].append("Transitivity (similar effect modifiers across comparisons) must be argued and consistency tested before ranks are interpreted."); return rec
     if not comparable:

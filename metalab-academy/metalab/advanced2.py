@@ -2,7 +2,7 @@
 
 Honest scope notes (also in KNOWN_LIMITATIONS.md):
   * Benchmarks check that THIS CODE reproduces established software for the SAME model; they do not prove the model suits your data.
-  * Packages that are the field's usual tools for NMA (netmeta), DTA (mada), Bayesian MA (bayesmeta), dose-response (dosresmeta) and selection models
+  * NMA is benchmarked against netmeta 3.6.1 (v0.5, isolated conda-forge R 4.4.3). The usual tools for DTA (mada), Bayesian MA (bayesmeta), dose-response (dosresmeta) and selection models
     (metasens/metafor selmodel) could not be installed in the build sandbox, so those methods are benchmarked against metafor rma.mv / independent
     numerical integration, NOT against the dedicated package. Re-run the external workflows in the lessons on your own machine before relying on them.
   * Nothing here is expert-reviewed.

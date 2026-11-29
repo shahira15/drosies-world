@@ -401,8 +401,8 @@
    "id": "stats.nma",
    "name": "Frequentist contrast-based network meta-analysis (common/random, multi-arm, league table, P-scores)",
    "status": "benchmarked",
-   "evidence": "Matches metafor rma.mv on contrasts built from Hasselblad (1998) (common & random effects); league table invariant to reference choice (property test); direct-only network reduces to pairwise MA",
-   "blocker": "No consistency tests (node-splitting/design-by-treatment), no component NMA; NOT compared with netmeta (not installable here); expert review (dedicated reference package not installable in build environment)"
+   "evidence": "Matches netmeta 3.6.1 (REML random effects: TE/SE ~1e-6, tau2, Q, P-scores, league table) and common effect (1e-9); also metafor rma.mv; league table invariant to reference choice",
+   "blocker": "No consistency tests (node-splitting/design-by-treatment; netmeta shows Q between designs 14.98 on this network), no component NMA; expert review"
   },
   {
    "id": "stats.phylo",

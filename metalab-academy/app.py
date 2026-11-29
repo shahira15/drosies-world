@@ -914,7 +914,7 @@ elif page == "First Paper Plan":
 elif page == "Statistics Lab":
     st.title("Statistics Lab")
     st.caption("All data here are SIMULATED or published example data and are clearly labelled. Never mixed with project data.")
-    tabs = st.tabs(["SD vs SE & CIs (simulation)", "Meta-analysis", "Subgroups & meta-regression", "Effect-size calculators", "Advanced methods", "Advanced methods II (v0.4)"])
+    tabs = st.tabs(["SD vs SE & CIs (simulation)", "Meta-analysis", "Subgroups & meta-regression", "Effect-size calculators", "Advanced methods", "Advanced methods II (v0.4)", "Method register"])
     with tabs[0]:
         st.markdown("**Mechanism.** The SD describes spread of individuals and does not shrink with n; the SE = SD/√n describes precision of the mean and does. "
                     "A 95% CI procedure captures the true mean in ~95% of repeated experiments.")
@@ -1152,7 +1152,7 @@ elif page == "Statistics Lab":
             m_c = st.number_input("cluster size m", 1, value=10); icc = st.number_input("ICC", 0.0, 1.0, 0.1); st.write(f"Design effect = {AD.design_effect(int(m_c), icc):.2f}; effective n = n / DEFF (equal clusters only)")
     with tabs[5]:
         from metalab import advanced2 as AD2, datasets as DS
-        st.markdown("**Advanced methods II - benchmarked against R/metafor 4.4.0, clubSandwich and base R where noted (see VALIDATION.md).** They need specialist judgement; several are *sensitivity analyses*, not corrections. Nothing here is expert-reviewed. Methods whose dedicated R package could not be installed in the build environment (netmeta, mada, bayesmeta, dosresmeta, selection models) were benchmarked against metafor `rma.mv` or independent numerical integration instead - re-run the R workflow in the lesson before relying on them.")
+        st.markdown("**Advanced methods II - benchmarked against R/metafor 4.4.0, clubSandwich and base R where noted (see VALIDATION.md).** They need specialist judgement; several are *sensitivity analyses*, not corrections. Nothing here is expert-reviewed. Network meta-analysis is benchmarked against netmeta 3.6.1; DTA and Bayesian meta-analysis against metafor `rma.mv` / independent integration because mada and bayesmeta could not be installed; dose-response and selection models are not implemented. See the Method register tab for model, estimator, tolerances and limits of every method. Nothing here is publication-ready: reproduce results in the specialist package with a statistician.")
         sub2 = st.selectbox("Method", ["Trim-and-fill (sensitivity only)", "PET / PEESE", "Cluster-robust CR2 (few clusters)", "Network meta-analysis (Hasselblad smoking data)", "Bivariate DTA meta-analysis (synthetic data)", "Multivariate meta-analysis (Berkey data)", "Bayesian random-effects (prior sensitivity)", "Power & number of studies", "Rare events: continuity-correction sensitivity", "Survival: log HR from published results"], key="adv2")
         from metalab.datasets import BCG
         bcg_y, bcg_v = zip(*[S.log_risk_ratio(a_, a_ + b_, c_, c_ + d_, cc=0.5) for a_, b_, c_, d_ in BCG])
@@ -1183,7 +1183,7 @@ elif page == "Statistics Lab":
                 T_ = r_["treatments"]; lg = pd.DataFrame(np.exp(r_["league"]), index=T_, columns=T_).round(3); st.markdown("**League table: odds ratio of ROW vs COLUMN** (cessation; >1 favours the row treatment)"); st.dataframe(lg)
                 st.write(f"tau² = {r_['tau2']:.4f} · global Q = {r_['Q']:.1f} (df {r_['Q_df']}, p = {r_['Q_p']:.3g}) · P-scores: " + ", ".join(f"{k}: {v:.2f}" for k, v in r_["pscore"].items()))
                 for w_ in r_["warnings"]: st.warning(w_)
-                st.code("library(netmeta)  # run on your own machine - not available in the build sandbox\npw <- pairwise(treat = trt, event = xi, n = ni, studlab = study, data = dat, sm = 'OR')\nnm <- netmeta(pw, reference.group = 'no_contact', common = FALSE)\nnetsplit(nm); decomp.design(nm)", "r")
+                st.code("library(netmeta)  # the same analysis in the specialist package (benchmarked: validation/make_reference_v05.R)\npw <- pairwise(treat = trt, event = xi, n = ni, studlab = study, data = dat, sm = 'OR')\nnm <- netmeta(pw, reference.group = 'no_contact', common = FALSE)\nnetsplit(nm); decomp.design(nm)", "r")
             elif sub2.startswith("Bivariate"):
                 t_ = DS.DTA_SYNTHETIC; r_ = AD2.dta_bivariate([x[0] for x in t_], [x[1] for x in t_], [x[2] for x in t_], [x[3] for x in t_])
                 st.warning("SYNTHETIC teaching data - not real studies.")
@@ -1211,6 +1211,13 @@ elif page == "Statistics Lab":
                 c1, c2, c3 = st.columns(3); hr = c1.number_input("HR", 0.01, value=0.80); lo = c2.number_input("lower 95% limit", 0.001, value=0.64); hi = c3.number_input("upper 95% limit", 0.001, value=1.00)
                 lh, se_ = AD2.loghr_from_ci(hr, lo, hi); st.write(f"ln HR = {lh:.4f}, SE = {se_:.4f} -> pool with generic inverse-variance (Statistics Lab > Meta-analysis). Check proportional hazards and that CIs are not from robust/exact methods; where only Kaplan-Meier curves are published, reconstruct IPD (Guyot 2012; external R workflow in the lesson).")
         except (ValueError, S.ConvergenceError, np.linalg.LinAlgError) as e: st.error(f"Cannot compute: {e}")
+    with tabs[6]:
+        from metalab import method_register as MR
+        st.warning("**No method in MetaLab is publication-ready.** This register states, for every method, the model, estimator, assumptions, reference software and version, numerical tolerance, known limitations, unsupported cases, convergence behaviour and interpretation guidance. Use MetaLab to learn, explore and check - and reproduce key results in the specialist package with a statistician before publishing.")
+        st.dataframe(pd.DataFrame([{"method": x["name"], "benchmark": x["benchmark"], "use level": x["use_level"], "reference software": "; ".join(x["reference"]), "tolerance": x["tolerance"]} for x in MR.M]), hide_index=True, width="stretch")
+        pick = st.selectbox("Details for", [x["id"] for x in MR.M], format_func=lambda i: MR.BY_ID[i]["name"], key="mr_pick"); x_ = MR.BY_ID[pick]
+        for f_ in MR.FIELDS: st.markdown(f"**{f_.replace('_', ' ').capitalize()}:** " + ("; ".join(x_[f_]) if isinstance(x_[f_], list) else str(x_[f_])))
+
 # ------------------------------------------------------ KNOWLEDGE UNIVERSE
 elif page == "Knowledge Universe":
     st.title("Knowledge Universe")

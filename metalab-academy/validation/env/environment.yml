@@ -1,0 +1,18 @@
+# Isolated, reproducible R environment for the SPECIALIST-package benchmarks (conda-forge, R 4.4).
+# Works on macOS (Intel and Apple silicon) and Linux:   micromamba create -y -f validation/env/environment.yml && micromamba activate metalab-bench
+# Packages marked (CRAN-only) are NOT on conda-forge (checked 2026-11-29): install them with install.packages() inside the activated env, or use the Dockerfile.
+name: metalab-bench
+channels: [conda-forge]
+dependencies:
+  - r-base=4.4
+  - r-metafor
+  - r-metadat
+  - r-meta
+  - r-netmeta
+  - r-lme4
+  - r-ape
+  - r-metaplus
+  - r-weightr
+  - r-puniform
+  - r-jsonlite
+  # (CRAN-only, install inside the env:  Rscript -e 'install.packages(c("mada","bayesmeta","dosresmeta","metasens","clubSandwich","robumeta","mvmeta"))')

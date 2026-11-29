@@ -53,3 +53,15 @@ Model checks: Berkey 1998 reproduces the values published in the metafor documen
 Tolerances: trim-and-fill final refit in metafor stops at its default Fisher-scoring tolerance (1e-5), so estimates agree to ~3e-4 relative; the imputed values themselves are identical.
 Packages that could not be installed (CRAN needs newer R): **netmeta, mada, bayesmeta, dosresmeta, metasens, meta** - NMA/DTA/Bayesian are therefore benchmarked against `metafor::rma.mv` / independent integration, NOT against the field-standard packages; status `requires_external_validation` until run on a machine with those packages (`validation/external_workflows/`).
 Not implemented, lesson + R workflow only: dose-response (dosresmeta), selection models, one-stage IPD GLMMs, rare-event GLMM, Guyot IPD reconstruction, node-splitting/design-by-treatment inconsistency tests.
+
+
+## v0.5 addendum: specialist packages (isolated conda-forge environment, R 4.4.3)
+Environment: `tools/make_rbench_env.py` (py-rattler; conda-forge was the only reachable package source in the build sandbox) or `validation/env/environment.yml` (micromamba) or `validation/env/Dockerfile` (not built). Packages: **netmeta 3.6.1, meta 8.5.0, metafor 5.0.1**, metadat 1.6.0, lme4, ape, metaplus, weightr, puniform. Reference: `validation/make_reference_v05.R` -> `reference_v05.json`; tests `tests/test_vs_specialists.py`.
+- **Network meta-analysis vs netmeta (REML):** effects/SEs agree to ~1e-6, tau2 to 1e-5, Q exactly, P-scores to 1e-5, full league table; common effect to 1e-9.
+- **meta::metabin:** Mantel-Haenszel estimate/SE (BCG and Niel-Weise) and Peto OR agree to 1e-9 *when meta's `MH.exact = TRUE`*; meta's DEFAULT applies a 0.5 correction inside MH, giving a different estimate with zero cells (Niel-Weise: -1.149 vs -1.209) - documented, not a bug in either. Q differs across packages with zero cells. IV + REML + Hartung-Knapp agrees to 1e-6.
+- **meta::metaprop:** logit and Freeman-Tukey transformations and pooled values agree; the binomial GLMM (not implemented) gives a materially different pooled logit with zero counts (-1.861 vs -1.810).
+- **meta::metacor / metabias:** Fisher z pooling agrees to 1e-5; Egger intercept/SE/t/p agree to 1e-8.
+- **Trim-and-fill:** MetaLab follows metafor (k0 = 1 on BCG); meta::trimfill imputes 4 with its defaults - implementations differ, report which you used.
+- **metafor 5.0.1 vs 4.4.0:** REML/DL/PM, Hartung-Knapp, meta-regression, Konstantopoulos three-level agree between versions and with MetaLab.
+- **Still unbenchmarked (not on conda-forge; CRAN unreachable from the sandbox):** mada, bayesmeta, dosresmeta, metasens, clubSandwich in the isolated env (clubSandwich 0.5.10 was benchmarked in the system R). Run `validation/env/setup_env_mac.sh` on your Mac to install them and extend the benchmarks.
+Per-method model, estimator, assumptions, tolerances, limits and unsupported cases: STATISTICAL_METHODS_REGISTER.md.
