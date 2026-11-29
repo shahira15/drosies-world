@@ -1,4 +1,4 @@
-# Known limitations register (v0.4, 2026-11-28)
+# Known limitations register (v0.5.0, 2026-11-29)
 **Curriculum**
 1. All 90 registered modules have lessons, but they are AI-drafted and NOT expert-reviewed; all 90 pass a deliberately low mechanical depth audit (>= 450 words, numbers, quiz, code, references; see Quality & Expert Review). 'Written' and 'passes the audit' do not mean complete, correct or sufficient.
 2. The Cochrane Handbook v6 coverage audit uses chapter TITLES verified in Crossref; chapter content was not read and the chapter-to-module mapping is the author's judgement. Uncovered or thin: patient-reported outcomes (ch. 18), economic evidence (ch. 20), prospective meta-analysis (ch. 22).
@@ -22,3 +22,14 @@
 16. Questions, drills, the 65-question final assessment and the 13-item capstone rubric are AI-drafted and not psychometrically validated; the 80%-in-every-section benchmark is arbitrary; the learning record is NOT a certificate and is not accredited.
 **Platform**
 17. Single local user; no authentication; SQLite unencrypted. axe-core audit of 28 views (desktop) found 1 minor issue in Streamlit's own file-uploader; NOT done: screen-reader, zoom/reflow, other browsers. Plotly charts lack text alternatives. CI workflows are drafted in ci_proposed/ (deliberately NOT in .github/; never run).
+
+**v0.5 additions and corrections**
+18. **Lesson quality:** CURRICULUM_QUALITY_AUDIT.md scores all 90 lessons on 11 dimensions; all 90 meet the heuristic rubric, which means no weakness was *detected by mechanical signals*. It is written by the same AI that drafted the lessons, cannot judge truth, and replaces nothing: **zero lessons are expert-reviewed**. Quiz explanations (about 450) were rewritten in v0.5 and are unreviewed. Item 1 above (a "deliberately low" depth audit) is superseded by the rubric but the old audit is still shown.
+19. **Added lesson content** (about 65 lessons received plain-language paragraphs, worked examples, exercises) is AI-drafted; arithmetic in it is re-checked by tests (`tests/test_lesson_quality.py`) but statements of method practice are not expert-checked.
+20. **Personal plan:** hour estimates are planning figures chosen by the author, not measurements, and have not been tested on any learner. The Borah et al. 2017 figure (mean 67.3 weeks, IQR 42, mean 5 authors; 195 PROSPERO reviews searched July 2014) comes from the abstract and describes clinical teams.
+21. **Resources:** 221 registry entries; **0 human-verified**. 17 DOI-bearing entries have a Crossref-confirmed record (title, publisher, year) which does not show the page is available, free or suitable. 12 entries are search-engine shortcuts and can never be verified as resources. Only 1 entry has an earlier link check; the build environment could reach only Crossref, PubMed and conda, so no new URL could be link-checked. Networking and opportunity directories (dates, fees, eligibility) are unverified.
+22. **macOS:** scripts were tested on Linux with a rehearsal of your exact v0.4.0 starting state; they have not run on a real Mac. `open` (browser launch), Homebrew advice and Gatekeeper behaviour are untested.
+23. **UI:** axe-core scan of 41 views (desktop and phone width) after fixes (see audit/ui_audit.json); no horizontal scrolling at 390 px. Not done: screen-reader testing, manual keyboard-only walk of every page, other browsers, 200% zoom on every page. On narrow windows Streamlit leaves the sidebar open after navigation.
+24. **Statistics:** unchanged from v0.5 validation work: specialist benchmarks for common-effect, random-effects, MH/Peto, proportions, correlations, Egger, trim-and-fill (documented difference), NMA; **mada, bayesmeta, dosresmeta, metasens, clubSandwich (partial), robumeta unbenchmarked or only partly**; no method is labelled publication-ready.
+25. **Integrity detectors** are pattern prompts with stated limits, not verdicts; they cannot find fabrication.
+26. **Persistence:** local SQLite, unencrypted, single user; backups are your responsibility (BACKUP_RECOVERY.md).
