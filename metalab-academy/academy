@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# MetaLab Academy - one command for everything.      ./academy help
+cd "$(dirname "$0")"
+PYBIN=".venv/bin/python"; [ -x "$PYBIN" ] || PYBIN="python3"
+cmd="${1:-help}"; [ $# -gt 0 ] && shift
+case "$cmd" in
+  install)  exec ./install_mac.sh "$@";;
+  start|run)
+    PORT="${METALAB_PORT:-8501}"
+    [ -x .venv/bin/python ] || { echo "Not installed yet - running the installer first."; ./install_mac.sh || exit 1; }
+    PYBIN=".venv/bin/python"; URL="http://localhost:$PORT"; echo "MetaLab Academy at $URL   (stop with Ctrl+C; everything stays on this computer)"
+    if [ "$(uname -s)" = "Darwin" ]; then (sleep 3; open "$URL") >/dev/null 2>&1 & fi
+    exec "$PYBIN" -m streamlit run app.py --server.headless true --server.address 127.0.0.1 --server.port "$PORT" --browser.gatherUsageStats false "$@";;
+  update)   exec ./update_mac.sh "$@";;
+  backup)   exec ./backup.sh "$@";;
+  backups)  exec "$PYBIN" tools/backup_restore.py list "$@";;
+  restore)  exec ./restore.sh "$@";;
+  doctor)   exec "$PYBIN" tools/doctor.py "$@";;
+  test)     exec "$PYBIN" -m pytest -q tests "$@";;
+  verify-resources) exec "$PYBIN" tools/verify_resources.py "$@";;
+  help|-h|--help|*)
+    cat <<'TXT'
+MetaLab Academy
+  ./academy start            start the app in your browser (http://localhost:8501)
+  ./academy install          create/refresh the local Python environment
+  ./academy update           safe update to the latest development commit (backs up your data first)
+  ./academy backup           back up your database to data/backups/
+  ./academy backups          list backups
+  ./academy restore FILE     restore a backup (a safety copy of the current data is made first)
+  ./academy doctor           read-only health check
+  ./academy test             run the test suite (about 3 minutes)
+  ./academy verify-resources --out queue.csv    pre-fill the resource verification queue (see RESOURCE_VERIFICATION_GUIDE.md)
+Your data lives in data/metalab.sqlite on this computer only.
+TXT
+    ;;
+esac

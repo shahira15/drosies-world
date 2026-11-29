@@ -1,7 +1,15 @@
 {
  "pages": {
   "desktop:Home": {
-   "violations": [],
+   "violations": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "help": "Heading levels should only increase by one",
+     "nodes": 1,
+     "example": "<h3 id=\"today\" aria-labelledby=\":r2:\">"
+    }
+   ],
    "passes": 44
   },
   "desktop:Onboarding": {
@@ -61,8 +69,16 @@
    "passes": 45
   },
   "desktop:First Paper Plan": {
-   "violations": [],
-   "passes": 46
+   "violations": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "help": "Heading levels should only increase by one",
+     "nodes": 1,
+     "example": "<h3 id=\"week-1-from-2026-11-29-foundation\" aria-labelledby=\":r2nl:\">"
+    }
+   ],
+   "passes": 47
   },
   "desktop:Statistics Lab": {
    "violations": [],
@@ -109,14 +125,90 @@
    "passes": 47
   },
   "mobile:Home": {
-   "violations": [],
+   "violations": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "help": "Heading levels should only increase by one",
+     "nodes": 1,
+     "example": "<h3 id=\"today\" aria-labelledby=\":r2:\">"
+    }
+   ],
    "passes": 44
+  },
+  "mobile:Onboarding": {
+   "violations": [],
+   "passes": 42
   },
   "mobile:Learning Academy": {
    "violations": [],
    "passes": 49
   },
+  "mobile:Reference Encyclopedia": {
+   "violations": [],
+   "passes": 42
+  },
+  "mobile:Practice": {
+   "violations": [],
+   "passes": 44
+  },
+  "mobile:Coding Lab": {
+   "violations": [],
+   "passes": 43
+  },
+  "mobile:Virtual Lab": {
+   "violations": [],
+   "passes": 47
+  },
+  "mobile:Method Wizard": {
+   "violations": [],
+   "passes": 44
+  },
   "mobile:Research Workspace": {
+   "violations": [],
+   "passes": 47
+  },
+  "mobile:Manuscript Studio": {
+   "violations": [],
+   "passes": 45
+  },
+  "mobile:First Paper Plan": {
+   "violations": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "help": "Heading levels should only increase by one",
+     "nodes": 1,
+     "example": "<h3 id=\"week-1-from-2026-11-29-foundation\" aria-labelledby=\":r2oa:\">"
+    }
+   ],
+   "passes": 47
+  },
+  "mobile:Statistics Lab": {
+   "violations": [
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "help": "Scrollable region must have keyboard access",
+     "nodes": 1,
+     "example": "<pre class=\"st-emotion-cache-1993kih ej556a82\">"
+    }
+   ],
+   "passes": 48
+  },
+  "mobile:Knowledge Universe": {
+   "violations": [],
+   "passes": 49
+  },
+  "mobile:Network & Collaboration": {
+   "violations": [],
+   "passes": 48
+  },
+  "mobile:Quality & Expert Review": {
+   "violations": [],
+   "passes": 48
+  },
+  "mobile:Status & Limitations": {
    "violations": [],
    "passes": 47
   }
@@ -141,8 +233,14 @@
    {
     "tag": "MAIN",
     "role": null,
-    "label": "\ud83c\udfe0 Start \u203a Home\n\n\ud83e\uddea MetaLab Academy\n\nMod",
+    "label": "\ud83c\udfe0 Start \u203a Home\n\n\ud83e\uddea MetaLab Academy\nToda",
     "outline": "solid 3px none"
+   },
+   {
+    "tag": "A",
+    "role": null,
+    "label": "Link to heading",
+    "outline": "solid 3px rgba(197, 57, 72, 0.5) 0px 0px"
    },
    {
     "tag": "A",
@@ -153,13 +251,13 @@
    {
     "tag": "BUTTON",
     "role": null,
-    "label": "Help for Modules registered",
+    "label": "Open my full plan",
     "outline": "solid 3px rgba(197, 57, 72, 0.5) 0px 0px"
    },
    {
-    "tag": "BUTTON",
+    "tag": "SUMMARY",
     "role": null,
-    "label": "Help for Lessons actually written",
+    "label": "keyboard_arrow_right\n\nCurriculum status:",
     "outline": "solid 3px rgba(197, 57, 72, 0.5) 0px 0px"
    },
    {
@@ -191,14 +289,170 @@
     "role": null,
     "label": "3 Plan",
     "outline": "solid 3px rgba(197, 57, 72, 0.5) 0px 0px"
-   },
-   {
-    "tag": "BUTTON",
-    "role": null,
-    "label": "4 Review",
-    "outline": "solid 3px rgba(197, 57, 72, 0.5) 0px 0px"
    }
   ],
   "focus_style_missing": []
+ },
+ "overflow": {
+  "desktop:Home": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Onboarding": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Learning Academy": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Reference Encyclopedia": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Practice": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Coding Lab": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Virtual Lab": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Method Wizard": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Research Workspace": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Manuscript Studio": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:First Paper Plan": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Statistics Lab": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Knowledge Universe": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Network & Collaboration": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Quality & Expert Review": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "desktop:Status & Limitations": {
+   "scrollW": 1366,
+   "innerW": 1366,
+   "horizontal_scroll": false
+  },
+  "mobile:Home": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Onboarding": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Learning Academy": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Reference Encyclopedia": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Practice": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Coding Lab": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Virtual Lab": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Method Wizard": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Research Workspace": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Manuscript Studio": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:First Paper Plan": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Statistics Lab": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Knowledge Universe": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Network & Collaboration": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Quality & Expert Review": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  },
+  "mobile:Status & Limitations": {
+   "scrollW": 390,
+   "innerW": 390,
+   "horizontal_scroll": false
+  }
  }
 }

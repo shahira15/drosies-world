@@ -2,7 +2,11 @@
 import json, os, time, datetime
 from pathlib import Path
 import numpy as np, pandas as pd, streamlit as st
+import metalab
 import plotly.graph_objects as go
+_orig_code = st.code
+def _wrapped_code(body, language="python", **kw): kw.setdefault("wrap_lines", True); return _orig_code(body, language, **kw)       # long lines wrap instead of creating a scroll region that keyboards cannot reach
+st.code = _wrapped_code
 from metalab import curriculum, lessons, references, resources, learning as LRN, vlab, coding as CODE, manuscript as MS, verification as VER, assessments as AS, stats as S
 from metalab.store import Store, DECISIONS
 from metalab.plan import WEEKS, all_tasks
@@ -40,7 +44,7 @@ def goto(p): st.session_state["nav"] = p
 page = st.sidebar.radio("MetaLab Academy", PAGES, key="nav", format_func=lambda p: f"{ICONS[AREAS[p]]} {p}")
 st.caption(f"{ICONS[AREAS[page]]} {AREAS[page]}  ›  {page}")
 st.sidebar.markdown("<p style='color:#3d434d;font-size:0.85rem'>Learn. Discover. Analyze. Collaborate. Publish.</p>", unsafe_allow_html=True)
-st.sidebar.info("v0.4 · local-first · no accounts, no network calls. Lessons are AI-drafted, not expert-reviewed; statistics are benchmarked vs R/metafor but not expert-validated. See Status & Limitations.")
+st.sidebar.info(f"v{metalab.__version__} · local-first · no accounts, no network calls. Lessons are AI-drafted, not expert-reviewed; statistics are benchmarked vs R/metafor but not expert-validated. See Status & Limitations.")
 DISCLAIM = "AI-drafted educational content; verify against primary sources. Not accredited instruction."
 
 def project_picker(key="proj"):
@@ -60,7 +64,7 @@ if page == "Home":
     c = curriculum.counts(); done = db.completed()
     plan_ = PPL.build_plan(dict(PROFILE, hours_per_week=PROFILE.get("hours", 6)), datetime.date.fromisoformat(PROFILE["plan_start"]) if PROFILE.get("plan_start") else None)
     pdone = PROFILE.get("plan_done", []); pg_ = PPL.progress(plan_, pdone); nx_ = PPL.next_items(plan_, pdone, 3)
-    st.markdown("### Today")
+    st.header("Today")
     st.caption(f"Your personal plan: {pg_['done']}/{pg_['total']} steps done · about {plan_['n_weeks']} weeks at {plan_['hours_per_week']:g} h/week (planning estimate). You do not need to finish the 90 modules first.")
     st.progress(pg_["pct"])
     for w_, it_ in nx_: st.markdown(f"- **Week {w_}** · {it_['minutes']} min · *{it_['kind']}* - {it_['title']} → **{it_['where']}**")
@@ -880,7 +884,7 @@ elif page == "First Paper Plan":
         for n_ in pl["notes"]: st.caption(n_)
         c1_, c2_ = st.columns(2); c1_.download_button("Download plan (Markdown checklist)", PPL.to_markdown(pl), "my_plan.md"); c2_.download_button("Download plan (CSV)", PPL.to_csv(pl), "my_plan.csv")
         wk_pick = st.number_input("Show week", 1, pl["n_weeks"], max(1, min(pl["n_weeks"], 1 + next((w for w, _ in PPL.next_items(pl, done_k, 1)), 1) - 1)), key="plan_wk"); wk = pl["weeks"][int(wk_pick) - 1]
-        st.markdown(f"### Week {wk['week']} (from {wk['start']}) - {wk['phase']}"); st.caption(f"{wk['goal']} · {wk['minutes'] / 60:.1f} h")
+        st.header(f"Week {wk['week']} (from {wk['start']}) - {wk['phase']}"); st.caption(f"{wk['goal']} · {wk['minutes'] / 60:.1f} h")
         newdone = set(done_k)
         for d_, its_ in wk["days"].items():
             st.markdown(f"**{d_}**")

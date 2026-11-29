@@ -32,7 +32,7 @@ def main(out):
                     for sel in ('[data-testid="stExpandSidebarButton"]', '[data-testid="collapsedControl"]', 'button[aria-label*="sidebar" i]'):
                         try: pg.locator(sel).first.click(timeout=2500); pg.wait_for_timeout(800); return
                         except Exception: continue
-                for name in PAGES if vp_name == "desktop" else ["Home", "Learning Academy", "Research Workspace"]:
+                for name in PAGES:                      # v0.5: every page at every viewport (was 3 pages on mobile)
                     try:
                         for attempt in range(3):
                             try: pg.locator('[data-testid="stSidebar"]').get_by_text(name).first.click(timeout=3000); break
@@ -41,7 +41,9 @@ def main(out):
                                 open_sidebar(); pg.wait_for_timeout(600)
                         pg.wait_for_timeout(2500)
                     except Exception as e: report["pages"][f"{vp_name}:{name}"] = {"error": "could not open: " + str(e)[:80]}; continue
-                    if os.environ.get("AUDIT_SHOTS") and name in ("Home", "Manuscript Studio", "Research Workspace"): pg.screenshot(path=str(ROOT / "audit" / f"shot_{vp_name}_{name.replace(' ', '_')}.png"))
+                    ov = pg.evaluate("() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"); report.setdefault("overflow", {})[f"{vp_name}:{name}"] = dict(ov, horizontal_scroll=ov["scrollW"] > ov["innerW"] + 2)
+                    if os.environ.get("AUDIT_SHOTS"): pg.screenshot(path=str(ROOT / "audit" / f"shot_{vp_name}_{name.replace(' ', '_').replace('&', 'and')}.png"), full_page=True) if False else None
+                    if os.environ.get("AUDIT_SHOTS") and name in ("Home", "Manuscript Studio", "Research Workspace", "First Paper Plan", "Learning Academy", "Knowledge Universe"): pg.screenshot(path=str(ROOT / "audit" / f"shot_{vp_name}_{name.replace(' ', '_')}.png"))
                     try: pass
                     except Exception as e: report["pages"][f"{vp_name}:{name}"] = {"error": "could not open: " + str(e)[:80]}; continue
                     for tab in ([None] + (EXTRA_TABS.get(name, []) if vp_name == "desktop" else [])):
@@ -75,6 +77,7 @@ if __name__ == "__main__":
     print("pages audited:", sum(1 for v in r["pages"].values() if "violations" in v), "| distinct violation types:", len(agg))
     for (i, imp), ps in sorted(agg.items(), key=lambda t: str(t[0][1])): print(f"  {imp:9} {i:32} on {len(ps)} page(s)")
     print("keyboard:", {k: r["keyboard"].get(k) for k in ("distinct_focus_targets", "reached_body_only")})
+    wide = [k for k, v in r.get("overflow", {}).items() if v["horizontal_scroll"]]; print("pages with horizontal scrolling (reflow problem):", wide or "none", "of", len(r.get("overflow", {})))
     failed = [k for k, v in r["pages"].items() if "error" in v]
     print("pages that could NOT be opened (not audited):", failed or "none")
     sys.exit(1 if failed else 0)
