@@ -192,7 +192,7 @@
    "id": "validation.r_pipeline",
    "name": "R reference generation + automated comparison (Mac/CI-runnable)",
    "status": "implemented",
-   "evidence": "validation/make_reference.R, run_validation.sh, .github/workflows/metalab-ci.yml (CI not yet executed on GitHub)"
+   "evidence": "validation/make_reference.R, run_validation.sh, ci_proposed/workflows/metalab-ci.yml (CI not yet executed on GitHub)"
   },
   {
    "id": "workspace.analysis_dataset",

@@ -35,7 +35,7 @@ Statuses: planned | in_development | implemented | tested (unit tests) | benchma
 | Funnel, Baujat, RoB, network plots, exports | **planned** |  |  |
 | Security and privacy safeguards (CSV injection, escaping, size limits, no network calls, shareable backup, project deletion, pip-audit) | **tested** | tests/test_security_privacy.py; pip-audit clean 2026-11-27 | No pen-test; no encryption at rest; Coding Lab is not a sandbox |
 | Subgroup analysis and mixed-effects meta-regression (REML/DL/PM, z and knha) | **benchmarked** | Matches metafor on dat.raudenbush1985 and dat.bcg (single/multiple/categorical moderators) | Expert review pending |
-| R reference generation + automated comparison (Mac/CI-runnable) | **implemented** | validation/make_reference.R, run_validation.sh, .github/workflows/metalab-ci.yml (CI not yet executed on GitHub) |  |
+| R reference generation + automated comparison (Mac/CI-runnable) | **implemented** | validation/make_reference.R, run_validation.sh, ci_proposed/workflows/metalab-ci.yml (CI not yet executed on GitHub) |  |
 | Effect-size builder from verified extraction, stable effect IDs, SAP template, shared-control warnings | **tested** | Matches stats engine; skips (never imputes) incomplete experiments |  |
 | Reproducibility package ZIP (all stages, R script, SAP, PRISMA, audit log, SHA-256 manifest) | **tested** |  |  |
 | Workflow templates: preclinical, clinical, observational, ecological, qualitative, scoping | **implemented** | Forms/tools/measures/guidelines differ by type; qualitative/scoping have no effect-size path | Templates need domain-expert review |
