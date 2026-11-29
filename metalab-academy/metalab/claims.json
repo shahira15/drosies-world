@@ -1006,5 +1006,19 @@
   "verified_on": "2026-11-28",
   "human_review": "none",
   "status": "abstract-supported"
+ },
+ {
+  "id": "C073",
+  "lesson": 84,
+  "claim": "Among 195 registered and completed intervention reviews in PROSPERO (search date 1 July 2014) the mean time from registration to publication was 67.3 weeks (IQR 42) and the mean number of authors was 5 (SD 3); funded reviews took longer and had larger teams (Borah 2017). MetaLab's personal plan quotes this only as a reference point for clinical review TEAMS, not as a prediction for a solo biologist.",
+  "source_key": "borah2017",
+  "source_type": "empirical analysis",
+  "locator": "Abstract (PubMed record, PMID 28242767)",
+  "examined": "abstract (PubMed record)",
+  "supports_directly": "yes",
+  "limitations": "Abstract only; full text not read. Clinical intervention reviews registered by 2014; not laboratory-biology reviews; mean time includes registration-to-publication only.",
+  "verified_on": "2026-11-29",
+  "human_review": "none",
+  "status": "abstract-level support"
  }
 ]

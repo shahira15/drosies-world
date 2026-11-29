@@ -6,7 +6,7 @@ from __future__ import annotations
 import datetime, math
 from . import lessons, curriculum, milestones
 
-BORAH = "Borah et al. 2017 (BMJ Open): mean 67.3 weeks from registration to publication, mean 5 authors, 195 completed intervention reviews registered in PROSPERO"
+BORAH = "Borah et al. 2017 (BMJ Open): mean 67.3 weeks from registration to publication, mean 5 authors, 195 completed intervention reviews registered in PROSPERO (search July 2014)"
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 # modules taught alongside each of the 14 first-paper milestones (author judgement)

@@ -31,7 +31,7 @@
    "id": "academy.lessons",
    "name": "Full lessons",
    "status": "requires_expert_review",
-   "evidence": "90 of 90 registered modules have lessons (see CURRICULUM_MAP.md). AI-drafted; numeric content machine-checked; R snippets executed in tests; 72 claims tracked (0 human-reviewed, 10 unverified)",
+   "evidence": "90 of 90 registered modules have lessons (see CURRICULUM_MAP.md). AI-drafted; numeric content machine-checked; R snippets executed in tests; 73 claims tracked (0 human-reviewed, 10 unverified)",
    "blocker": "Qualified human review; 76 modules still outline-only"
   },
   {
@@ -538,6 +538,41 @@
    "status": "tested",
    "evidence": "tests/test_method_register.py, tests/test_vs_specialists.py",
    "blocker": "mada, bayesmeta, dosresmeta, metasens unbenchmarked"
+  },
+  {
+   "id": "plan.personal_pathway",
+   "name": "Personal learning pathway and first-paper accelerator (week/day plan from your hours; checkboxes persist; Markdown/CSV export; never chooses the topic)",
+   "status": "tested",
+   "evidence": "tests/test_personal_plan.py, tests/test_beginner_journey.py",
+   "blocker": "Effort figures are planning estimates, not measurements; no user has followed the plan yet"
+  },
+  {
+   "id": "quality.lesson_rubric",
+   "name": "Multidimensional lesson quality rubric (11 dimensions) - AI heuristic self-review of all 90 lessons",
+   "status": "tested",
+   "evidence": "tests/test_lesson_quality.py, CURRICULUM_QUALITY_AUDIT.md",
+   "blocker": "Not expert review: cannot establish scientific truth; every lesson still needs subject-expert review"
+  },
+  {
+   "id": "library.resource_verification_v05",
+   "name": "Resource verification v0.5: extended ledger (official URL, organisation, availability, access, price, relevance), Crossref DOI level, machine-observation queue, 20 specific new resources",
+   "status": "tested",
+   "evidence": "tests/test_resource_verification_v05.py, RESOURCE_VERIFICATION_GUIDE.md",
+   "blocker": "0 resources human-verified: only the owner can open the pages"
+  },
+  {
+   "id": "release.mac_scripts",
+   "name": "macOS install/update/backup/restore scripts, one-command launcher (./academy), health check; update tested from the v0.4.0 detached checkout without data loss",
+   "status": "tested",
+   "evidence": "tests/test_update_existing_install.py",
+   "blocker": "Run on Linux in the build environment; not yet run on a real Mac (macOS-specific `open` and Homebrew hints untested)"
+  },
+  {
+   "id": "ui.audit_v05",
+   "name": "UI audit extended to every page at desktop and mobile widths with a horizontal-scroll (reflow) check",
+   "status": "tested",
+   "evidence": "tools/audit_ui.py, audit/ui_audit.json",
+   "blocker": "Automated axe scan finds only a subset of problems; no screen-reader or manual keyboard testing was possible"
   }
  ]
 }

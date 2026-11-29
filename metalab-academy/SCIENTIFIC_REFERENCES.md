@@ -19,7 +19,7 @@ Verified against PubMed (NCBI) record metadata on 2026-11-26 (title, authors, jo
 - `colditz1994`: Colditz GA, Brewer TF, Berkey CS, et al. Efficacy of BCG vaccine in the prevention of tuberculosis. JAMA 1994;271:698-702. DOI: none recorded · PMID 8309034
 - `lund2016`: Lund et al. Towards evidence based research. BMJ 2016;i5440. DOI: 10.1136/bmj.i5440 · PMID None
 - `robinson2021`: Robinson et al. Evidence-Based Research Series-Paper 1: What Evidence-Based Research is and why is it important?. Journal of Clinical Epidemiology 2021;129, 151-157. DOI: 10.1016/j.jclinepi.2020.07.020 · PMID None
-- `borah2017`: Borah et al. Analysis of the time and workers needed to conduct systematic reviews of medical interventions using data from the PROSPERO registry. BMJ Open 2017;7, e012545. DOI: 10.1136/bmjopen-2016-012545 · PMID None
+- `borah2017`: Borah et al. Analysis of the time and workers needed to conduct systematic reviews of medical interventions using data from the PROSPERO registry. BMJ Open 2017;7, e012545. DOI: 10.1136/bmjopen-2016-012545 · PMID 28242767
 - `shamseer2015`: Shamseer et al. Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015: elaboration and explanation. BMJ 2015;349, g7647-g7647. DOI: 10.1136/bmj.g7647 · PMID None
 - `mcgowan2016`: McGowan et al. PRESS Peer Review of Electronic Search Strategies: 2015 Guideline Statement. Journal of Clinical Epidemiology 2016;75, 40-46. DOI: 10.1016/j.jclinepi.2016.01.021 · PMID None
 - `rethlefsen2021`: Rethlefsen et al. PRISMA-S: an extension to the PRISMA statement for reporting literature searches in systematic reviews. Journal of the Medical Library Association 2021;109. DOI: 10.5195/jmla.2021.962 · PMID None
