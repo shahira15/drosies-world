@@ -1,0 +1,189 @@
+{
+ "10.1002/9781119536604": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Cochrane Handbook for Systematic Reviews of Interventions",
+  "crossref_title": "Cochrane Handbook for Systematic Reviews of Interventions",
+  "publisher": "Wiley",
+  "year": 2019,
+  "type": "edited-book",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.46658/JBIMES-24-01": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "JBI Manual for Evidence Synthesis",
+  "crossref_title": "JBI Manual for Evidence Synthesis",
+  "publisher": "JBI",
+  "year": 2024,
+  "type": "edited-book",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1201/9781003107347": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Doing Meta-Analysis with R: A Hands-On Guide",
+  "crossref_title": "Doing Meta-Analysis with R",
+  "publisher": "Chapman and Hall/CRC",
+  "year": 2021,
+  "type": "monograph",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1002/9780470743386": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Introduction to Meta-Analysis (Borenstein et al.)",
+  "crossref_title": "Introduction to Meta‐Analysis",
+  "publisher": "Wiley",
+  "year": 2009,
+  "type": "monograph",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1515/9781400846184": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Handbook of Meta-analysis in Ecology and Evolution (Koricheva, Gurevitch, Mengersen)",
+  "crossref_title": "Handbook of Meta-analysis in Ecology and Evolution",
+  "publisher": "Princeton University Press",
+  "year": 2013,
+  "type": "edited-book",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.7758/9781610448864": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "The Handbook of Research Synthesis and Meta-Analysis (3rd ed.)",
+  "crossref_title": "The Handbook of Research Synthesis and Meta-Analysis",
+  "publisher": "Russell Sage Foundation",
+  "year": 2019,
+  "type": "monograph",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1007/978-3-319-21416-0": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Meta-Analysis with R (Schwarzer, Carpenter, Rücker)",
+  "crossref_title": "Meta-Analysis with R",
+  "publisher": "Springer International Publishing",
+  "year": 2015,
+  "type": "book",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1002/9780470754887": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Systematic Reviews in the Social Sciences: A Practical Guide (Petticrew & Roberts)",
+  "crossref_title": "Systematic Reviews in the Social Sciences",
+  "publisher": "Wiley",
+  "year": 2006,
+  "type": "monograph",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1002/9780470693926": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Systematic Reviews in Health Care: Meta-analysis in Context (Egger, Smith, Altman eds)",
+  "crossref_title": "Systematic Reviews in Health Care",
+  "publisher": "Wiley",
+  "year": 2001,
+  "type": "edited-book",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1016/C2009-0-03396-0": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Statistical Methods for Meta-Analysis (Hedges & Olkin, 1985)",
+  "crossref_title": "Statistical Methods for Meta-Analysis",
+  "publisher": "Elsevier",
+  "year": 1985,
+  "type": "edited-book",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1007/978-1-4614-2278-5": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Advances in Meta-Analysis (Pigott)",
+  "crossref_title": "Advances in Meta-Analysis",
+  "publisher": "Springer US",
+  "year": 2012,
+  "type": "book",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.4135/9781483398105": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Methods of Meta-Analysis: Correcting Error and Bias in Research Findings (Schmidt & Hunter)",
+  "crossref_title": "Methods of Meta-Analysis: Correcting Error and Bias in Research Findings",
+  "publisher": "SAGE Publications, Ltd",
+  "year": 2015,
+  "type": "monograph",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.18637/jss.v036.i03": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Conducting meta-analyses in R with the metafor package (Viechtbauer 2010)",
+  "crossref_title": "Conducting Meta-Analyses in R with the metafor Package",
+  "publisher": "Foundation for Open Access Statistic",
+  "year": 2010,
+  "type": "journal-article",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1136/ebmental-2019-300117": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "How to perform a meta-analysis with R: a practical tutorial (Balduzzi, Rücker, Schwarzer 2019)",
+  "crossref_title": "How to perform a meta-analysis with R: a practical tutorial",
+  "publisher": "BMJ",
+  "year": 2019,
+  "type": "journal-article",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1038/nature25753": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Meta-analysis and the science of research synthesis (Gurevitch et al. 2018)",
+  "crossref_title": "Meta-analysis and the science of research synthesis",
+  "publisher": "Springer Science and Business Media LLC",
+  "year": 2018,
+  "type": "journal-article",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1186/s12874-018-0611-x": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "Systematic review or scoping review? Guidance for authors (Munn et al. 2018)",
+  "crossref_title": "Systematic review or scoping review? Guidance for authors when choosing between a systematic or scoping review approach",
+  "publisher": "Springer Science and Business Media LLC",
+  "year": 2018,
+  "type": "journal-article",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ },
+ "10.1038/sdata.2016.18": {
+  "found": true,
+  "checked_on": "2026-11-29",
+  "registry_title": "The FAIR Guiding Principles for scientific data management and stewardship (Wilkinson et al. 2016)",
+  "crossref_title": "The FAIR Guiding Principles for scientific data management and stewardship",
+  "publisher": "Springer Science and Business Media LLC",
+  "year": 2016,
+  "type": "journal-article",
+  "title_matches": true,
+  "via": "Crossref REST API"
+ }
+}

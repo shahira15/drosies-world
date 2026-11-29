@@ -69,7 +69,17 @@ class Store:
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        self._migrate()
         self.db.commit()
+
+    # columns added after v0.4 (existing databases are upgraded in place; nothing is dropped or rewritten)
+    MIGRATIONS = {"resource_verifications": {"official_url_seen": "TEXT", "organization_seen": "TEXT", "availability": "TEXT", "access_requirements": "TEXT", "price_model": "TEXT", "educational_relevance": "TEXT"}}
+
+    def _migrate(self):
+        for table, cols in self.MIGRATIONS.items():
+            have = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
+            for c, typ in cols.items():
+                if c not in have: self.db.execute(f"ALTER TABLE {table} ADD COLUMN {c} {typ}")
 
     # ------------------------------------------------------------------ util
     def q(self, sql, args=()):
@@ -622,14 +632,21 @@ class Store:
         self.x("DELETE FROM projects WHERE id=?", (pid,)); self.audit("project_deleted", f"project {pid} and its records deleted by the user", pid)
 
     # ------------------------------------------- resource verification ledger
-    def add_verification(self, url, verifier, verified_on, page_title_seen, matches_description, access_cost_seen="", version_or_date_seen="", notes=""):
+    VERIF_ENUMS = {"availability": ("available", "partly available", "unavailable", "moved", ""), "access_requirements": ("none", "free registration", "institutional access", "purchase", "other", ""),
+                   "price_model": ("free", "paid", "mixed", "unknown", ""), "educational_relevance": ("high", "medium", "low", "none", "")}
+
+    def add_verification(self, url, verifier, verified_on, page_title_seen, matches_description, access_cost_seen="", version_or_date_seen="", notes="",
+                         official_url_seen="", organization_seen="", availability="", access_requirements="", price_model="", educational_relevance=""):
         if verifier.lower().startswith(("ai", "llm", "model", "system")): raise ValueError("Only a human who visited the official page can verify a resource.")
         try: datetime.date.fromisoformat(verified_on)
         except ValueError: raise ValueError("verified_on must be an ISO date (YYYY-MM-DD) - the day you actually looked.")
         if not page_title_seen.strip(): raise ValueError("Record the page title (or heading) you actually saw on the official page.")
         if matches_description not in ("yes", "partly", "no"): raise ValueError("matches_description must be yes, partly or no.")
-        vid = self.x("INSERT INTO resource_verifications(url,verifier,verified_on,page_title_seen,matches_description,access_cost_seen,version_or_date_seen,notes,ts) VALUES(?,?,?,?,?,?,?,?,?)",
-                     (url, verifier, verified_on, page_title_seen, matches_description, access_cost_seen, version_or_date_seen, notes, time.time()))
+        extra = dict(availability=availability, access_requirements=access_requirements, price_model=price_model, educational_relevance=educational_relevance)
+        for k, v in extra.items():
+            if v not in self.VERIF_ENUMS[k]: raise ValueError(f"{k} must be one of {', '.join(x for x in self.VERIF_ENUMS[k] if x)} (or blank).")
+        vid = self.x("INSERT INTO resource_verifications(url,verifier,verified_on,page_title_seen,matches_description,access_cost_seen,version_or_date_seen,notes,ts,official_url_seen,organization_seen,availability,access_requirements,price_model,educational_relevance) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (url, verifier, verified_on, page_title_seen, matches_description, access_cost_seen, version_or_date_seen, notes, time.time(), official_url_seen, organization_seen, availability, access_requirements, price_model, educational_relevance))
         self.audit("resource_verified", f"{url} ({matches_description})", actor=verifier); return vid
 
     def verifications(self, url=None):

@@ -19,6 +19,6 @@ Run the tests: `python3 -m pytest -q tests`
 - **First paper:** 14 milestones + Topic Explorer (a real, logged PubMed scan; no topic chosen for you); Manuscript Studio with verified-result tokens.
 - **Statistics Lab:** simulations; meta-analysis (REML/DL/PM, HKSJ, PI, forest, leave-one-out); subgroups & meta-regression; calculators; advanced methods I and II (MH/Peto, Egger/Begg, multilevel + CR1/CR2, multivariate, DTA, NMA, phylogenetic, Bayesian, trim-and-fill, PET/PEESE, power, rare-event sensitivity) - **benchmarked vs R/metafor/clubSandwich where possible** (VALIDATION.md); NMA/DTA/Bayesian are NOT yet checked against netmeta/mada/bayesmeta (not installable here).
 - **Quality:** claim registry, correction history, **eight expert-review area packages** + per-lesson packages.
-- **Knowledge/Network:** 142 verified references (PubMed/Crossref), 151 resources (candidate links, unverified; batch verification tool for your machine), reading list for every module, **personal local networking dashboard** (nothing is ever sent), CRediT, templates. **No users or community exist.**
+- **Knowledge/Network:** 142 verified references (PubMed/Crossref), 171 resources (candidate links, unverified; batch verification tool for your machine), reading list for every module, **personal local networking dashboard** (nothing is ever sent), CRediT, templates. **No users or community exist.**
 
 See `FEATURE_STATUS.md`, `KNOWN_LIMITATIONS.md`, `VALIDATION.md`, `KNOWLEDGE_VERIFICATION.md`, `AUDIT_2026-11-26.md`, `NEXT_ACTIONS.md`, `CONTRIBUTING.md`.

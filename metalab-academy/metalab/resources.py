@@ -256,6 +256,7 @@ def category(d): return CATEGORIES.get(d["type"], "Other")
 
 # ======================= v0.4 expansion (see _resources_v04.py): CANDIDATES, never verified automatically =======================
 from . import _resources_v04 as _v4
+from . import _resources_v05 as _v5
 def _extend():
     have = {d["url"] for d in RESOURCES}
     for d in _v4.NEW_RESOURCES:
@@ -268,3 +269,17 @@ def _extend():
         for d in new:
             if d["url"] not in seen: d.setdefault("verified_on", None); d.setdefault("cost", "not verified"); d.setdefault("membership", "not verified"); lst.append(d); seen.add(d["url"])
 _extend()
+
+def _extend_v05():
+    have = {d["url"] for d in RESOURCES}
+    for d in RESOURCES:                                           # generic publisher home pages -> the specific book's DOI URL; DOIs for existing entries
+        fix = _v5.URL_FIXES.get(d["url"])
+        if fix and fix[0] not in have: have.discard(d["url"]); d["url"], d["doi"] = fix; have.add(d["url"])
+        if d["url"] in _v5.DOIS and not d.get("doi"): d["doi"] = _v5.DOIS[d["url"]]
+    for d in _v5.NEW_RESOURCES:
+        if d["url"] not in have: d.setdefault("verified_on", None); d.setdefault("cost", "not verified"); d.setdefault("membership", "not verified"); RESOURCES.append(d); have.add(d["url"])
+    for lst, new in ((COMMUNITIES, _v5.NEW_COMMUNITIES), (OPPORTUNITY_DIRECTORIES, _v5.NEW_OPPS)):
+        seen = {x["url"] for x in lst}
+        for d in new:
+            if d["url"] not in seen: d.setdefault("verified_on", None); d.setdefault("cost", "not verified"); d.setdefault("membership", "not verified"); lst.append(d); seen.add(d["url"])
+_extend_v05()

@@ -38,8 +38,11 @@ def run(store, verifier, batch=10, category=None, ask=input, opener=webbrowser.o
         if title.lower() == "q": break
         if not title: skip += 1; continue
         match = ask("  Does the page match the description? [yes/partly/no]: ").strip().lower() or "partly"
+        org = ask("  Organisation/publisher named on the page (or blank): "); off = ask("  Is this the OFFICIAL URL? Paste the official URL if different (blank = same): ").strip()
+        avail = ask("  Availability [available/partly available/unavailable/moved or blank]: ").strip().lower(); req = ask("  Access requirements [none/free registration/institutional access/purchase/other or blank]: ").strip().lower()
+        price = ask("  Price model [free/paid/mixed/unknown or blank]: ").strip().lower(); rel = ask("  Educational relevance for the listed modules [high/medium/low/none or blank]: ").strip().lower()
         cost = ask("  Access/cost you saw (or blank): "); ver = ask("  Version/date on the page (or blank): "); note = ask("  Notes: ")
-        try: store.add_verification(e["url"], verifier, today, title, match, cost, ver, note); rec += 1
+        try: store.add_verification(e["url"], verifier, today, title, match, cost, ver, note, official_url_seen=off or e["url"], organization_seen=org, availability=avail, access_requirements=req, price_model=price, educational_relevance=rel); rec += 1
         except ValueError as ex: print("  NOT recorded:", ex); skip += 1
     return rec, skip
 

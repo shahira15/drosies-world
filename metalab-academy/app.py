@@ -1260,6 +1260,10 @@ elif page == "Knowledge Universe":
     st.title("Knowledge Universe")
     vs = VER.summary(db)
     st.caption(f"{vs['total']} registry entries · {vs['page examined by a human']} verified by a human · {vs['link-checked']} link-checked · {vs['candidate']} candidates (not verified). Plus {len(references.REFS)} bibliographically verified papers.")
+    vst = VER.statistics(db)
+    with st.expander(f"Verification statistics: {vst['human_examined']} human-examined · {vst['bibliographic_confirmed']} with a Crossref-confirmed record · {vst['link_checked']} link-checked · {vst['specific']} specific entries + {vst['generic_search_shortcuts']} search shortcuts"):
+        st.markdown(vst["note"] + f" {vst['with_doi']} entries carry a DOI. Search shortcuts open a search engine and can never be verified as a resource.")
+        st.dataframe(pd.DataFrame([dict(category=k, **v) for k, v in sorted(vst["by_category"].items())]), hide_index=True, width="stretch")
     t1, t2, t3, t4 = st.tabs(["Resources (filterable)", "Recommended for a lesson/task", "Verified papers", "Verify resources (local workflow)"])
     with t1:
         st.warning("**Most entries are CANDIDATES** chosen from author knowledge: the build sandbox could not reach their sites. Status shows exactly what has been checked. Costs, versions and licences are 'check yourself'. 'SEARCH:' entries are search links, not endorsements.")
