@@ -187,7 +187,7 @@ add(id=80, title="Research integrity", last_verified=V, prerequisites=["Modules 
  application="**Milestone 8:** write your deviation-log and conflict-of-interest statements; use the audit log and results store.", checklist=["Protocol registered","Deviations logged","Extraction verified","Retractions checked","AI use disclosed"],
  quiz=[dict(q="PPV for R = 0.1, power 0.8, α = 0.05:", opts=["0.615","0.8","0.05","0.286"], ans=0, why="0.08/0.13.", numeric=True),
   dict(q="PPV at power 0.2:", opts=["0.286","0.615","0.1","0.5"], ans=0, why="0.02/0.07.", numeric=True),
-  dict(q="Which is more common than fabrication?", opts=["Questionable research practices and errors","Nothing","Plagiarism only","Nothing"], ans=0, why="Fanelli 2009; Jones 2005."),
+  dict(q="Which is more common than fabrication?", opts=["Questionable research practices and errors","Nothing","Plagiarism only","Peer review itself"], ans=0, why="Fanelli 2009; Jones 2005."),
   dict(q="In MetaLab, who verifies extracted numbers?", opts=["A human (never AI)","The AI","No one","The model"], ans=0, why="App rule."),
   dict(q="What to do with a suspected data problem?", opts=["Record facts and use proper channels","Accuse publicly","Ignore","Delete the study"], ans=0, why="Factual and proper.")])
 

@@ -81,3 +81,16 @@ def test_extensions_do_not_remove_original_content_and_audit_improves():
     for n, l in L.items(): assert "AI-drafted" in l["status"] and all(r in references.REFS for r in l["further"])
     from metalab import assessments as AS
     assert len(AS.exam(sorted(L), 2)) >= 2 * len(L) - 5
+
+
+def test_quiz_answers_balanced_options_distinct_and_feedback_teaches():
+    """v0.5 rubric findings: 393/477 answers were option A; one item had duplicate options; most explanations were 1-2 words."""
+    import collections
+    from metalab import lessons
+    pos = collections.Counter(); thin = 0
+    for n, l in lessons.load().items():
+        for q in l["quiz"]:
+            assert len(set(q["opts"])) == len(q["opts"]), (n, q["q"]); assert 0 <= q["ans"] < len(q["opts"]); pos[q["ans"]] += 1; thin += len(q["why"].split()) < 6
+        assert len({q["ans"] for q in l["quiz"]}) >= 2, n
+    assert max(pos.values()) / sum(pos.values()) < 0.4
+    assert thin <= 15, thin
