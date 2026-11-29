@@ -21,4 +21,4 @@
 **Learning**
 16. Questions, drills, the 65-question final assessment and the 13-item capstone rubric are AI-drafted and not psychometrically validated; the 80%-in-every-section benchmark is arbitrary; the learning record is NOT a certificate and is not accredited.
 **Platform**
-17. Single local user; no authentication; SQLite unencrypted. axe-core audit of 28 views (desktop) found 1 minor issue in Streamlit's own file-uploader; NOT done: screen-reader, zoom/reflow, other browsers. Plotly charts lack text alternatives. CI workflow not yet run on GitHub.
+17. Single local user; no authentication; SQLite unencrypted. axe-core audit of 28 views (desktop) found 1 minor issue in Streamlit's own file-uploader; NOT done: screen-reader, zoom/reflow, other browsers. Plotly charts lack text alternatives. CI workflows are drafted in ci_proposed/ (deliberately NOT in .github/; never run).
