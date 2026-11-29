@@ -56,12 +56,18 @@ def project_picker(key="proj"):
 if page == "Home":
     from metalab.milestones import M as MILESTONES
     st.title("🧪 MetaLab Academy")
+    from metalab import personal_plan as PPL
     c = curriculum.counts(); done = db.completed()
-    a, b, d, e = st.columns(4)
-    a.metric("Modules registered", c["total"], help=f"{c['specified']} from the specification + {c['proposed']} proposed")
-    b.metric("Lessons actually written", c["drafted"], help="The other modules are outlines only: title and level, no lesson.")
-    d.metric("Lessons you completed", len(done)); e.metric("Real projects", len([p for p in db.projects() if not p["is_teaching"]]))
-    st.warning(f"Honest status: {c['drafted']} of {c['total']} modules have a lesson (AI-drafted, not yet expert-reviewed). The rest are outlines so you can see the roadmap.")
+    plan_ = PPL.build_plan(dict(PROFILE, hours_per_week=PROFILE.get("hours", 6)), datetime.date.fromisoformat(PROFILE["plan_start"]) if PROFILE.get("plan_start") else None)
+    pdone = PROFILE.get("plan_done", []); pg_ = PPL.progress(plan_, pdone); nx_ = PPL.next_items(plan_, pdone, 3)
+    st.markdown("### Today")
+    st.caption(f"Your personal plan: {pg_['done']}/{pg_['total']} steps done · about {plan_['n_weeks']} weeks at {plan_['hours_per_week']:g} h/week (planning estimate). You do not need to finish the 90 modules first.")
+    st.progress(pg_["pct"])
+    for w_, it_ in nx_: st.markdown(f"- **Week {w_}** · {it_['minutes']} min · *{it_['kind']}* - {it_['title']} → **{it_['where']}**")
+    st.button("Open my full plan", on_click=goto, args=("First Paper Plan",), key="home_plan")
+    st.warning("Honest status: lessons are AI-drafted and have not been reviewed by qualified experts; statistics are benchmarked against R packages but not expert-validated. Nothing here is a substitute for supervision.")
+    with st.expander(f"Curriculum status: {c['drafted']} of {c['total']} registered modules have lessons; you completed {len(done)}; real projects: {len([p for p in db.projects() if not p['is_teaching']])}"):
+        st.markdown(f"{c['specified']} modules come from the specification and {c['proposed']} were proposed after audits. A lesson existing does not mean it is complete or correct; see Quality & Expert Review.")
     st.header("Your next actions")
     if not PROFILE: st.markdown("1. **Onboarding** (5 minutes): tell the academy about you - nothing leaves this computer.")
     core = [i for i in LRN.CORE_PATH if i in LES]
@@ -78,7 +84,7 @@ if page == "Home":
         st.markdown("**Research:** create your real project in *Research Workspace → Projects*, then follow the *First Paper Plan* (start with the Topic Explorer).")
     sims = [p for p in db.projects() if p["is_teaching"]]
     due, new = db.cards_due([x["key"] for x in LRN.cards()])
-    st.markdown(f"**Practice:** {len(due)} flashcards due · {len(new)} new · {'simulated review created' if sims else 'try the Virtual Lab before using real data'}")
+    st.markdown(f"**Practice:** {len(due)} flashcards due · up to 10 new today (of {len(new)} unseen) · {'simulated review created' if sims else 'try the Virtual Lab before using real data'}")
     bms = db.bookmarks()
     if bms: st.caption("Bookmarks: " + ", ".join(f"{b_['kind']} {b_['ref']}" for b_ in bms[:6]))
     st.header("The research journey")
@@ -94,9 +100,9 @@ elif page == "Onboarding":
     st.caption("Stored only in a local file on this computer. Nothing is sent anywhere.")
     with st.form("onb"):
         disc = st.text_input("Academic discipline", PROFILE.get("discipline", ""))
-        exp = st.select_slider("Research experience", ["none", "some", "substantial"], PROFILE.get("research_exp", "some"))
-        stat = st.select_slider("Statistics experience", ["none", "basic", "intermediate", "advanced"], PROFILE.get("stats_exp", "basic"))
-        code = st.select_slider("Coding experience", ["none", "basic", "intermediate", "advanced"], PROFILE.get("code_exp", "basic"))
+        exp = st.select_slider("Research experience", ["none", "some", "substantial"], PROFILE.get("research_exp", "none"))
+        stat = st.select_slider("Statistics experience", ["none", "basic", "intermediate", "advanced"], PROFILE.get("stats_exp", "none"))
+        code = st.select_slider("Coding experience", ["none", "basic", "intermediate", "advanced"], PROFILE.get("code_exp", "none"))
         sr = st.select_slider("Familiarity with systematic reviews", ["none", "heard of", "read some", "done one"], PROFILE.get("sr_fam", "none"))
         ma = st.select_slider("Familiarity with meta-analysis", ["none", "heard of", "read some", "done one"], PROFILE.get("ma_fam", "none"))
         hrs = st.number_input("Study hours per week", 1, 40, int(PROFILE.get("hours", 6)))
@@ -145,7 +151,10 @@ elif page == "Learning Academy":
         else: st.caption("Complete Onboarding (discipline/goals) to get discipline tracks, or pick tracks below.")
         for n_ in pp["notes"]: st.caption(n_)
         chosen = st.multiselect("Tracks to combine", list(AS.DISCIPLINE_TRACKS), default=pp["tracks"])
-        ids_ = list(LRN.CORE_PATH); [ids_.append(m) for t_ in chosen for m in AS.DISCIPLINE_TRACKS[t_]["extra"] if m not in ids_]
+        ids_ = list(LRN.CORE_PATH)
+        for t_ in chosen:
+            for m_ in AS.DISCIPLINE_TRACKS[t_]["extra"]:
+                if m_ not in ids_: ids_.append(m_)
         show("My combined pathway", ids_)
         st.download_button("Download study-notes bundle for this pathway (ZIP of Markdown)", AS.notes_bundle(ids_), "metalab_pathway_notes.zip")
         st.caption("Only written lessons are included; outline-only modules are listed as missing in the README inside the ZIP. Practice → Assessments tests the written ones.")
@@ -860,7 +869,25 @@ elif page == "First Paper Plan":
     st.markdown("Work **one milestone at a time**. Each has: what to learn, why, a demonstration, practice, a task for your real research, a quality checklist, a deliverable and the next step. "
                 "You never need the whole academy first - only the linked lessons. Rigor is never traded for the deadline; extend freely.")
     p = project_picker("fp")
-    t_ms, t_scan, t_wk = st.tabs(["Milestones", "Topic Explorer (real PubMed scan)", "16-week task view"])
+    t_plan, t_ms, t_scan, t_wk = st.tabs(["My plan (start here)", "Milestones", "Topic Explorer (real PubMed scan)", "16-week task view"])
+    with t_plan:
+        from metalab import personal_plan as PPL
+        st.markdown("**Your personal pathway from zero knowledge to a submission-ready review.** Planning estimates, scaled to YOUR weekly hours (set them in Onboarding). It never chooses your topic: Milestone 3 has a decision gate that is yours.")
+        hpw = st.slider("Hours per week I can really give", 2, 40, int(PROFILE.get("hours", 6)), key="plan_hpw"); sd_ = st.date_input("Start date", datetime.date.fromisoformat(PROFILE["plan_start"]) if PROFILE.get("plan_start") else datetime.date.today(), key="plan_sd")
+        if st.button("Save hours and start date"): db.set_profile(hours=hpw, plan_start=sd_.isoformat()); st.success("Saved"); st.rerun()
+        pl = PPL.build_plan(dict(PROFILE, hours_per_week=hpw), sd_); done_k = set(PROFILE.get("plan_done", [])); pr_ = PPL.progress(pl, done_k)
+        st.progress(pr_["pct"], text=f"{pr_['done']}/{pr_['total']} steps done · {pl['n_weeks']} weeks · {pl['total_hours']} planned hours")
+        for n_ in pl["notes"]: st.caption(n_)
+        c1_, c2_ = st.columns(2); c1_.download_button("Download plan (Markdown checklist)", PPL.to_markdown(pl), "my_plan.md"); c2_.download_button("Download plan (CSV)", PPL.to_csv(pl), "my_plan.csv")
+        wk_pick = st.number_input("Show week", 1, pl["n_weeks"], max(1, min(pl["n_weeks"], 1 + next((w for w, _ in PPL.next_items(pl, done_k, 1)), 1) - 1)), key="plan_wk"); wk = pl["weeks"][int(wk_pick) - 1]
+        st.markdown(f"### Week {wk['week']} (from {wk['start']}) - {wk['phase']}"); st.caption(f"{wk['goal']} · {wk['minutes'] / 60:.1f} h")
+        newdone = set(done_k)
+        for d_, its_ in wk["days"].items():
+            st.markdown(f"**{d_}**")
+            for it_ in its_:
+                if st.checkbox(f"{it_['minutes']} min · {it_['kind'].upper()} · {it_['title']}  ({it_['where']})", it_["key"] in done_k, key=f"pl_{wk['week']}_{d_}_{it_['key']}"): newdone.add(it_["key"])
+                else: newdone.discard(it_["key"])
+        if newdone != done_k: db.set_profile(plan_done=sorted(newdone)); st.rerun()
     with t_ms:
         if not p:
             st.stop()

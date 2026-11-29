@@ -110,3 +110,17 @@ def test_search_finds_new_items_by_natural_queries():
     assert any("Mantel" in t for t in where("sparse zero cells MH")) and any("Egger" in t for t in where("funnel asymmetry"))
     assert any("Coding" in d["type"] for d in LRN.search("hedges g by hand", 10)) and any("scenario" in d["type"] for d in LRN.search("split-plot pots", 10))
     assert any(d["type"].startswith("Opportunity") for d in LRN.search("conference colloquium", 10)) and any(d["type"].startswith("Template") for d in LRN.search("independent reviewer recruitment", 10))
+
+
+def test_beginner_lessons_do_not_use_undefined_jargon():
+    """Acronyms in the 'why' and 'plain' text of beginner lessons (levels 0-2) must be in the glossary, defined in the same lesson, or be a plain proper name."""
+    import re
+    from metalab import curriculum
+    ok_names = {"MetaLab", "NOT", "IDs", "McGuinness", "RStudio", "WebPlotDigitizer", "OpenAlex", "AGRIS", "AGRICOLA", "ScR", "PICOS", "SEs", "SDs"}
+    gl = " ".join(k.lower() for k in LRN.G); bad = {}
+    for n, l in lessons.load().items():
+        if curriculum.BY_ID[n]["level"] > 2: continue
+        t = l["why"] + " " + l["plain"]
+        for a in set(re.findall(r"\b[A-Z][A-Za-z]*[A-Z0-9][A-Za-z0-9]*\b", t)):
+            if len(a) >= 3 and a.lower() not in gl and a not in ok_names and f"({a})" not in t and not re.search(rf"\b{a}\b[^.]{{0,40}}\(", t) and not re.search(rf"\(\s*{a}\s*\)", t): bad.setdefault(a, []).append(n)
+    assert not bad, bad
