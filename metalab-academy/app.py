@@ -1469,8 +1469,17 @@ elif page == "Quality & Expert Review":
         st.warning(LRN.AUDIT_NOTE)
         st.markdown("**Cochrane Handbook v6 chapters vs MetaLab modules**")
         st.dataframe(pd.DataFrame(LRN.coverage_table()), hide_index=True, width="stretch")
+        from metalab import lesson_quality as LQ
+        qrows_ = LQ.audit(); qs_ = LQ.summary(qrows_)
+        st.markdown("**Lesson quality rubric (11 dimensions, 0-3 each) - AI heuristic self-review, NOT independent expert review**")
+        st.warning(qs_["label"] + " A pass means no weakness was detected by these mechanical signals; subject-expert review has not happened for any lesson.")
+        q1_, q2_, q3_ = st.columns(3); q1_.metric("Lessons scored", qs_["total"]); q2_.metric("Meet the heuristic rubric", qs_["meets"]); q3_.metric("Expert-reviewed", 0)
+        st.dataframe(pd.DataFrame([dict(dimension=d, what_is_checked=LQ.DIMENSIONS[d], mean_score=v["mean"], lessons_below_2=v["below2"]) for d, v in qs_["per_dimension"].items()]), hide_index=True, width="stretch")
+        with st.expander("Per-lesson scores and reasons"):
+            st.dataframe(pd.DataFrame([dict(module=r["module"], title=r["title"][:60], total=f"{r['total']}/{r['max']}", tier=r["quality_tier"], failing=", ".join(r["failing"]) or "-", **{d[:8]: ("n/a" if r["scores"][d] is None else r["scores"][d]) for d in LQ.DIMENSIONS}) for r in qrows_]), hide_index=True, width="stretch")
+            st.markdown("**Risks the heuristic cannot remove:** " + " ".join(LQ.RISK_NOTES))
         from metalab import lesson_audit as LA
-        sm_ = LA.summary(); st.markdown("**Lesson depth audit (mechanical criteria; text existing is not the same as a lesson being complete)**")
+        sm_ = LA.summary(); st.markdown("**Older mechanical depth checks (kept for continuity; text existing is not the same as a lesson being complete)**")
         c1_, c2_, c3_ = st.columns(3); c1_.metric("Lessons audited", sm_["total"]); c2_.metric("Substantive drafts", sm_["substantive"]); c3_.metric("Thin drafts (deepening backlog)", sm_["thin"])
         st.caption(sm_["note"] + " Criteria: " + "; ".join(f"{k}: {v}" for k, v in LA.CRITERIA.items()))
         st.dataframe(pd.DataFrame(LA.audit()).drop(columns=["expert_reviewed"]), hide_index=True, width="stretch")

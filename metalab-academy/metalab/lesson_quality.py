@@ -101,7 +101,7 @@ def score_lesson(n, L, claim_ids, red):
     r_, o = red[n]; s["redundancy"] = 3 if r_ < 0.15 else 2 if r_ < 0.35 else 1 if r_ < 0.6 else 0
     why["redundancy"] = f"max overlap {r_:.0%} with lesson {o}"
     words = [w for w in re.findall(r"[a-zA-Z]{5,}", curriculum.BY_ID[n]["title"].lower()) if w not in {"which", "their", "using", "other"}]
-    txt = " ".join([L["why"], L["plain"], L["intermediate"], L["advanced"], L["worked_example"], " ".join(L["objectives"]), " ".join(L["checklist"]), " ".join(L["mistakes"]),
+    txt = " ".join([L["title"], L["why"], L["plain"], L["intermediate"], L["advanced"], L["worked_example"], " ".join(L["objectives"]), " ".join(L["checklist"]), " ".join(L["mistakes"]),
                     " ".join(a + " " + b for a, b in L["examples"]), " ".join(q["q"] for q in L["quiz"])]).lower(); hit = sum(1 for w in words if w[:5] in txt)
     s["coverage"] = 3 if (not words or hit == len(words)) else 2 if hit >= len(words) / 2 else 1; why["coverage"] = f"{hit}/{len(words)} title words appear in the lesson text"
     flags = []

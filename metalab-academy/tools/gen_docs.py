@@ -42,3 +42,7 @@ for x in fj["features"]:
 
 from metalab import method_register as _MR
 (ROOT / "STATISTICAL_METHODS_REGISTER.md").write_text(_MR.to_markdown())
+
+# ---- v0.5: curriculum quality audit (multidimensional heuristic rubric; NOT expert review)
+from metalab import lesson_quality
+(ROOT / "CURRICULUM_QUALITY_AUDIT.md").write_text(lesson_quality.to_markdown())

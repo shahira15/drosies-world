@@ -59,10 +59,14 @@ def build_plan(profile=None, start=None):
             rest = dict(it, minutes=it["minutes"] - (space if space >= 15 else 0)); rest["title"] = rest["title"] if rest["title"].endswith("(continued)") else rest["title"] + " (continued)"; pending.insert(0, rest)
         if cur["minutes"] >= cap - 14: weeks.append(cur); cur = dict(minutes=0, items=[])
     if cur["items"]: weeks.append(cur)
-    sessions = _session_days(hpw)
+    sessions = _session_days(hpw); seen = {}
     for w, wk in enumerate(weeks, 1):
         wk["week"] = w; wk["start"] = (start + datetime.timedelta(weeks=w - 1)).isoformat(); wk["days"] = _daily(wk["items"], sessions)
         wk["phase"] = wk["items"][0]["phase"] if wk["items"] else ""; wk["goal"] = _goal(wk)
+        for d in DAYS:                                    # every scheduled CHUNK gets its own key (an item split over days/weeks must be ticked chunk by chunk)
+            for it in wk["days"].get(d, []):
+                seen[it["key"]] = seen.get(it["key"], 0) + 1; it["base_key"] = it["key"]; it["key"] = f"{it['key']}.{seen[it['key']]}"
+        wk["items"] = [it for d in DAYS for it in wk["days"].get(d, [])]    # single source of truth: the scheduled chunks, in order
     total = sum(i["minutes"] for i in items) / 60
     return dict(weeks=weeks, total_hours=round(total, 1), n_weeks=len(weeks), start=start.isoformat(), hours_per_week=hpw, reference=BORAH, notes=_notes(profile, total, len(weeks), hpw))
 

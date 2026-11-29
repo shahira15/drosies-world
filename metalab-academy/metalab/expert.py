@@ -127,13 +127,15 @@ def area_rob():
                   "Is the traffic-light/summary visualisation misleading in any way (e.g. implied scores)?", "What risk-of-bias guidance is missing for in-vitro, plant and ecological studies?"], ["## Registered tools", *tools])
 
 def area_education():
-    from . import lesson_audit
+    from . import lesson_audit, lesson_quality
+    q = lesson_quality.summary(); qrows = [f"| {r['module']} | {r['title'][:50]} | {r['total']}/{r['max']} | {r['quality_tier']} | {', '.join(r['failing']) or '-'} | {'; '.join(x for x in r['risk_flags'] if 'absolute' in x or 'quantitative' in x) or '-'} |" for r in lesson_quality.audit()]
     s = lesson_audit.summary(); rows = [f"| {r['module']} | {r['title'][:60]} | {r['words']} | {r['numeric_quiz']} | {r['tier']} | {r['failing']} |" for r in lesson_audit.audit()]
     return _area("Educational content and assessment", "Educator / learning scientist with research-methods teaching experience", "Lesson structure, depth, quizzes, exercise banks, the final assessment, the capstone rubric, flashcards and pathways.",
                  [3, 24, 32, 35, 84], ["Mechanical lesson-depth audit below", "metalab/learning_lab.py (drills, method-selection and interpretation banks, final assessment, rubric)", "metalab/assessments.py (module exams, pathways)", "metalab/learning.py (cards, SM-2, glossary)"],
                  ["Is the 3-level (plain/intermediate/advanced) structure effective? Which lessons are too dense or too shallow?", "Are quiz items valid (unambiguous, one best answer, plausible distractors)? Please sample at least 20.", "Is the 80%-in-every-section internal benchmark and the 13-item capstone rubric sensible for self-assessment?",
                   "Is the language about 'internal learning record, not a certificate' clear enough to prevent misuse?", "Where does the curriculum order create unnecessary prerequisites or gaps for a PhD biologist new to evidence synthesis?"],
-                 [f"## Lesson depth audit ({s['substantive']} substantive, {s['thin']} thin of {s['total']}; mechanical criteria only)", "| module | title | words | numeric quiz items | tier | failing criteria |", "|---|---|---|---|---|---|", *rows])
+                 [f"## Multidimensional quality rubric (AI heuristic self-review, NOT expert review): {q['meets']} of {q['total']} meet it", "", "| dimension | mean 0-3 | lessons below 2 |", "|---|---|---|", *[f"| {d} | {v['mean']} | {v['below2']} |" for d, v in q["per_dimension"].items()], "", "| module | title | score | tier | failing | risk flags for a human |", "|---|---|---|---|---|---|", *qrows, "",
+                  f"## Older lesson depth audit ({s['substantive']} substantive, {s['thin']} thin of {s['total']}; mechanical criteria only)", "| module | title | words | numeric quiz items | tier | failing criteria |", "|---|---|---|---|---|---|", *rows])
 
 def area_disciplines():
     from . import scenarios, assessments

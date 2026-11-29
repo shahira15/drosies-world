@@ -27,7 +27,9 @@ def _apply_extensions(cache):
     """content/extensions.py: deepening paragraphs/items appended to existing lessons (never replaces)."""
     try: from content.extensions import EXT
     except ImportError: return
-    for n, e in EXT.items():
+    try: from content.extensions_v05 import EXT05
+    except ImportError: EXT05 = {}
+    for n, e in [*EXT.items(), *EXT05.items()]:
         L = cache[n]
         for k, v in e.items():
             if k.endswith("_add"):
