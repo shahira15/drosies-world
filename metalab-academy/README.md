@@ -1,4 +1,4 @@
-# MetaLab Academy (v0.4.0 - local-first, pre-expert-review)
+# MetaLab Academy (v0.5.0 - local-first, pre-expert-review)
 
 A learning-and-workflow platform for evidence synthesis (systematic reviews, meta-analysis). Single-user, runs on your computer, stores data in one local SQLite file, makes no network calls.
 

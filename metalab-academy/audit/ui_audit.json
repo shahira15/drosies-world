@@ -1,15 +1,7 @@
 {
  "pages": {
   "desktop:Home": {
-   "violations": [
-    {
-     "id": "heading-order",
-     "impact": "moderate",
-     "help": "Heading levels should only increase by one",
-     "nodes": 1,
-     "example": "<h3 id=\"today\" aria-labelledby=\":r2:\">"
-    }
-   ],
+   "violations": [],
    "passes": 44
   },
   "desktop:Onboarding": {
@@ -69,15 +61,7 @@
    "passes": 45
   },
   "desktop:First Paper Plan": {
-   "violations": [
-    {
-     "id": "heading-order",
-     "impact": "moderate",
-     "help": "Heading levels should only increase by one",
-     "nodes": 1,
-     "example": "<h3 id=\"week-1-from-2026-11-29-foundation\" aria-labelledby=\":r2nl:\">"
-    }
-   ],
+   "violations": [],
    "passes": 47
   },
   "desktop:Statistics Lab": {
@@ -125,15 +109,7 @@
    "passes": 47
   },
   "mobile:Home": {
-   "violations": [
-    {
-     "id": "heading-order",
-     "impact": "moderate",
-     "help": "Heading levels should only increase by one",
-     "nodes": 1,
-     "example": "<h3 id=\"today\" aria-labelledby=\":r2:\">"
-    }
-   ],
+   "violations": [],
    "passes": 44
   },
   "mobile:Onboarding": {
@@ -173,27 +149,11 @@
    "passes": 45
   },
   "mobile:First Paper Plan": {
-   "violations": [
-    {
-     "id": "heading-order",
-     "impact": "moderate",
-     "help": "Heading levels should only increase by one",
-     "nodes": 1,
-     "example": "<h3 id=\"week-1-from-2026-11-29-foundation\" aria-labelledby=\":r2oa:\">"
-    }
-   ],
+   "violations": [],
    "passes": 47
   },
   "mobile:Statistics Lab": {
-   "violations": [
-    {
-     "id": "scrollable-region-focusable",
-     "impact": "serious",
-     "help": "Scrollable region must have keyboard access",
-     "nodes": 1,
-     "example": "<pre class=\"st-emotion-cache-1993kih ej556a82\">"
-    }
-   ],
+   "violations": [],
    "passes": 48
   },
   "mobile:Knowledge Universe": {
