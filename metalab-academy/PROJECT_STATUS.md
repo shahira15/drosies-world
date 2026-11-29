@@ -1,8 +1,8 @@
-# Project status (v0.4.0, 2026-11-28)
-- **Curriculum:** 90 registered modules (84 specified + 6 proposed) all have AI-drafted lessons; all pass a **mechanical** depth audit (>= 450 words, worked numbers, quiz checks, code, references; a low bar - 'passes' is not 'good') after v0.4 deepening of 29 thin lessons (Quality & Expert Review). 0 expert-reviewed. 72 claims tracked (44 abstract-supported, 18 partial, 10 unverified, 0 human-reviewed).
-- **Statistics:** core + advanced + advanced II benchmarked vs R/metafor 4.4.0 / clubSandwich / base R; NMA, DTA and Bayesian are benchmarked vs metafor rma.mv or independent integration only (field packages not installable) -> `requires_external_validation`. Dose-response, selection models, one-stage IPD, GLMM rare-event, Guyot reconstruction: lesson + external R workflow only. Not expert-validated.
-- **Research readiness:** end-to-end fictional review passes with independent R and exported-CSV cross-checks; readiness checker and trace report in the Workspace.
-- **Learning:** Coding Lab (11 tutorials), 6 Virtual Lab scenarios + fictional Nx-7 review, drills/method/interpretation banks, final assessment, capstone rubric, 789 flashcards, formula sheets, practice datasets, internal learning record (not a certificate).
-- **Library/network:** reading lists for all modules; 151 candidate resources, 28 orgs, 17 communities, 17 opportunity directories (all unverified; batch verification tool provided); 142 bibliographically verified papers; personal networking dashboard (local, nothing is ever sent).
-- **Quality:** 846 tests; axe-core 28 views (1 minor third-party violation); security/privacy tests; expert packages for 8 areas.
-- **First paper:** 14 milestones + 32-search Topic Explorer (no topic chosen).
+# Project status (v0.5.0, 2026-11-29)
+- **Curriculum:** 90 lessons, AI-drafted, **0 expert-reviewed**. Heuristic quality rubric (11 dimensions): 90/90 meet it; this is triage, not validation (CURRICULUM_QUALITY_AUDIT.md).
+- **Statistics:** benchmarked against metafor 4.4.0/5.0.1, meta 8.5.0, netmeta 3.6.1, clubSandwich 0.5.10 and base R; mada, bayesmeta, dosresmeta, metasens not benchmarked; **no method labelled publication-ready** (STATISTICAL_METHODS_REGISTER.md).
+- **Learner path:** personal plan from zero to a submission-ready review, never choosing the topic; persistence tested across restarts.
+- **Library:** 221 registry entries (209 specific, 12 search shortcuts); 17 with Crossref-confirmed DOI records; **0 human-verified**.
+- **Release:** macOS scripts + launcher, safe update, backup/restore; update from v0.4.0 rehearsed without data loss (Linux; not yet on a real Mac).
+- **Quality:** see TESTING_REPORT.md; UI audit in audit/ui_audit.json.
+- **Not done / owner decisions:** expert review, human resource verification, licence, any public deployment, registration, submission (FINAL_RELEASE_REPORT.md).

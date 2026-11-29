@@ -22,7 +22,7 @@ def _run(dbp, page=None):
 
 def test_stage0_fresh_user_sees_today_plan_and_honest_status(tmp_path, monkeypatch):
     monkeypatch.setenv("METALAB_DB", str(tmp_path / "j.sqlite")); at = _run(None)
-    text = " ".join(m.value for m in at.markdown) + " ".join(w.value for w in at.warning)
+    text = " ".join(m.value for m in at.markdown) + " ".join(h.value for h in at.header) + " ".join(w.value for w in at.warning)
     assert "Today" in text and "AI-drafted" in text and "not been reviewed by qualified experts" in text
     assert "Week 1" in text                                           # the first actions are visible without finishing any module
 
