@@ -112,6 +112,10 @@ def qc(store, pid):
     nums = [n for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?%?(?![\w])", body) if n not in ("1", "2")]
     drafted = [k for k, _ in SECTIONS if store.section(pid, k)]
     if nums and drafted: add("warning", "hard_coded_numbers", f"{len(nums)} number(s) typed directly into prose (e.g. {', '.join(nums[:5])}): numbers should come from {{{{tokens}}}} so they stay traceable (ignore counts such as 'two reviewers' if intentional).")
+    from . import integrity as _I                                                  # wording checks: publication-bias overclaims, causal language, certainty
+    k_ = len({e["study_id"] for e in store.effects(pid)}) or None; wf_, _ = store.get_form(pid)
+    for iss in _I.language_check(re.sub(r"\{\{.*?\}\}", "", full_raw), k_, "observational" if (wf_ or "") in ("observational", "ecological") else "randomised"):
+        add({"error": "error", "warning": "warning", "info": "info"}[iss["severity"]], "wording:" + iss["code"], iss["message"] + " Fix: " + iss["fix"])
     cites = set(re.findall(r"\[@([A-Za-z0-9_:\-]+)\]", full_raw)); projects_refs = {f"ref{r['id']}": r for r in store.refs(pid)}
     for c in sorted(cites):
         if c in references.REFS:

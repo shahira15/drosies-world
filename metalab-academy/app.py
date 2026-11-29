@@ -757,6 +757,14 @@ elif page == "Research Workspace":
         if p:
             rd = PL.readiness(db, p["id"]); icon = {"done": "✅", "partial": "🟡", "todo": "⬜"}
             st.dataframe(pd.DataFrame([dict(stage=r["stage"], status=icon[r["status"]] + " " + r["status"], detail=r["detail"], next_step=r["next"] if r["status"] != "done" else "") for r in rd]), hide_index=True, width="stretch")
+            from metalab import integrity as IG
+            ig = IG.project_report(db, p["id"])
+            st.markdown("**Research-integrity checks** (prompts for a human, not verdicts; they find patterns, not intent)")
+            if ig:
+                sevi = {"error": "🛑", "warning": "⚠️", "info": "ℹ️"}; st.dataframe(pd.DataFrame([{"": sevi[i["severity"]], "scenario": i["scenario"], "what was found": i["message"], "what to do": i["fix"], "module": i["lesson"]} for i in ig]), hide_index=True, width="stretch")
+            else: st.success("No patterns detected - this is NOT proof that the review is sound.")
+            with st.expander("What these checks cannot find"):
+                for l_ in IG.LIMITS: st.markdown("- " + l_)
             st.markdown("**Traceability of manuscript numbers** (token -> stored result -> verifier -> freshness -> source documents)")
             tr = PL.trace_report(db, p["id"])
             if tr: st.dataframe(pd.DataFrame(tr).fillna(""), hide_index=True, width="stretch"); st.write("All manuscript numbers traceable to verified, fresh inputs: **" + ("yes" if PL.traceable(tr) else "no") + "**")
@@ -1012,6 +1020,8 @@ elif page == "Statistics Lab":
                     rows = [dict(group=g, k=(r.k if hasattr(r, "k") else r["k"]), est=(r.est if hasattr(r, "est") else r["est"]),
                                  se=(r.se if hasattr(r, "se") else r["se"]), tau2=getattr(r, "tau2", float("nan"))) for g, r in res["groups"].items()]
                     st.dataframe(pd.DataFrame(rows), hide_index=True)
+                    from metalab import integrity as IG_
+                    for i_ in IG_.subgroup_check({r_["group"]: r_["k"] for r_ in rows}, n_tests=len(mcol), store=db, pid=None if not db.projects() else db.projects()[-1]["id"], moderator=mcol[0]): st.warning(f"{i_['message']} {i_['fix']}")
                     st.write(f"**Between-subgroup Q = {res['Q_between']:.3f}, df = {res['Q_between_df']}, p = {res['Q_between_p']:.4f}** (separate τ² per subgroup)")
                     if "moderator_test" in res:
                         mt = res["moderator_test"]; st.write(f"Common-τ² moderator test (metafor-style): QM = {mt.QM:.3f}, df = {mt.QM_df}, p = {mt.QM_p:.4f}")

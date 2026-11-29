@@ -5,7 +5,7 @@ GROUP = lambda g: [F(f"{g}_n", "number", "count", True, "number of experimental 
                    F(f"{g}_mean", "number", "", True), F(f"{g}_sd", "number", "", True, "SD, NOT SE; if SE reported record it in notes and convert")]
 COMMON = [F("citation_label", "text", "", True), F("design", "choice", "", True, "e.g. RCT, controlled lab experiment, cohort"), F("funding_coi", "text"),
           F("experimental_unit", "choice", "", True, "individual / vial-cage / plot / classroom / other"), F("control_group_id", "text", "", False, "same id = shared control (dependence!)"),
-          F("outcome_definition", "text", "", True), F("timepoint", "text"), F("outcome_unit", "text", "", True)]
+          F("outcome_definition", "text", "", True), F("timepoint", "text"), F("outcome_unit", "text", "", True), F("outcome_direction", "choice", "", False, "higher = better OR higher = worse (so signs can be harmonised before pooling)")]
 WORKFLOWS = {
  "preclinical": dict(label="Preclinical / animal / model organism (e.g. Drosophila lifespan)", effect_measures=["SMD (Hedges g)", "lnRR (ratio-scale outcomes)", "log hazard ratio (survival)"],
    rob=["SYRCLE", "CUSTOM"], guideline="PRISMA 2020 (+ SYRCLE/ARRIVE awareness for appraisal/reporting)",

@@ -524,6 +524,20 @@
    "name": "Browser audit of 28 page/tab views (axe-core + keyboard) with screenshots inspected",
    "status": "tested",
    "evidence": "tools/audit_ui.py 2026-11-28: 1 minor violation in Streamlit's own file-uploader; no screen-reader test"
+  },
+  {
+   "id": "quality.integrity_checks",
+   "name": "Research-integrity detectors + 13-scenario stress tests (duplicate populations, multiple reports, pseudoreplication, selective outcomes, direction, missing variance, conflicting extractions, inappropriate pooling/subgroups, publication-bias wording, causal wording, stale results); shown in Workspace and manuscript QC",
+   "status": "tested",
+   "evidence": "tests/test_integrity_stress.py (20 tests incl. a false-alarm guard on a clean project)",
+   "blocker": "Pattern detectors only: they cannot find unrecorded problems or intent; a clean report is not proof of soundness"
+  },
+  {
+   "id": "stats.method_register",
+   "name": "Statistical methods register (model, estimator, assumptions, reference software/version, tolerance, limits, unsupported cases, convergence, interpretation) + specialist benchmarks vs netmeta/meta/metafor 5",
+   "status": "tested",
+   "evidence": "tests/test_method_register.py, tests/test_vs_specialists.py",
+   "blocker": "mada, bayesmeta, dosresmeta, metasens unbenchmarked"
   }
  ]
 }
