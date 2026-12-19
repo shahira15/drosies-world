@@ -4,8 +4,8 @@ Both archives were rebuilt locally with `python3 tools/build_archive.py` from th
 
 | Archive | SHA-256 | Bytes | Entries |
 |---|---|---|---|
-| `drosies-world-v1.0.0-archival-full.zip` (original illustrations; use only after the illustrator-agreement scope check) | `b970c4cf35243c59ebdd747b2a205a8ba8a249e255b0d02f602fc4f98bc41347` | 11,399,663 | 359 |
-| `drosies-world-v1.0.0-archival-placeholders.zip` (neutral placeholders; selected edition for the initial release) | `bcbc05c095a3a228ad1f1471c22538177e60edae5c8de4f4b69336117ad2e2a0` | 1,649,095 | 359 |
+| `drosies-world-v1.0.0-archival-full.zip` (original illustrations; use only after the illustrator-agreement scope check) | `04c8184b4343194f7f23a6a6e6371c45c581f7cfa722e5722f4a7a62c5c5fb1a` | 11,399,709 | 359 |
+| `drosies-world-v1.0.0-archival-placeholders.zip` (neutral placeholders; selected edition for the initial release) | `ef593126d08b76e9dacfe30f993797230152dd79f015d7560dfa80cff050f581` | 1,649,140 | 359 |
 
 Checks performed (Python 3.13, Linux): `unzip -t` passed for both; `--check` rebuild in place byte-identical for both; build from a fresh `git clone` at the same commit byte-identical for both; neither archive contains a fixture file. Site suite (Chromium) on both extracted editions, Scientists page tests (105/105 each), citation validator (319/319), Genetics engine (58/58): results and remaining failures in `docs/TESTING.md`.
 
