@@ -43,15 +43,15 @@ PR #16 now contains its own `cite/index.html`, `tools/build_cite.py` and `CITATI
 
 ## 1D. Final decisions and verified book metadata (author, 2026-11-24)
 
-Book metadata below was retrieved by the author from `https://zenodo.org/api/records/23550876` and supplied to the assistant; the assistant could not re-fetch it. It supersedes earlier "could not verify" wording (R2, B-2, D-4).
+Book metadata below was first supplied by the author from `https://zenodo.org/api/records/23550876` (version 1.0). It has since been **re-fetched live by the assistant (2026-12-19), which also found version 1.1** (record 23896372); the table now shows the latest version, and version 1.0 is retained. It supersedes earlier "could not verify" wording (R2, B-2, D-4).
 
 | Field | Value |
 |---|---|
 | Title / type / language | *Drosie, the Fruit Fly* / Book / English |
 | Creator as published | "Arzoo, Shahira" (preferred professional name: Shahira Helal Arzoo; mismatch flagged for the author to correct on Zenodo) |
 | Affiliation / ORCID | Texas Tech University / 0009-0009-8947-7828 (checksum-valid) |
-| Published / version | 2026-10-22 / 1.0 |
-| Version DOI / concept DOI | 10.5281/zenodo.23550876 / 10.5281/zenodo.23550875 |
+| Published / version | **2026-11-02 / 1.1** (latest; default citation). Record created on Zenodo 2026-12-15: publication date versus deposit date flagged for manual verification. Version 1.0: 2026-10-22 (retained) |
+| Version DOI / concept DOI | **10.5281/zenodo.23896372** / 10.5281/zenodo.23550875 (general links; resolves to the latest version). Version 1.0: 10.5281/zenodo.23550876 |
 | Licence / access | CC BY-NC-ND 4.0 (**preserved; not relicensed**) / open |
 | Contributor | Letícia Cavalcanti (illustrator) |
 | ISBN on the record | `979-8--23424051-4`: malformed hyphenation. Flagged for manual verification; not used or corrected anywhere. (Its 13 digits, 9798234240514, do pass the ISBN-13 checksum, so the problem is formatting or assignment, to be confirmed.) |
@@ -84,7 +84,7 @@ PR #17 was merged to `main` (`d82b0ac`) and `main` was merged into this branch.
 | # | Issue | Resolution | Evidence |
 |---|---|---|---|
 | R1 | Miller 2018 reference unresolved | PMC5873907 = PMID 29420191, *G3* 2018;8(4):1161-1171, doi:10.1534/g3.118.200021. The repository had the wrong title and journal; corrected. No substitute invented; whether it supports the CyO marker list remains open (S-3). | `docs/SCIENTIFIC_VERIFICATION_MATRIX.md` |
-| R2 | Book record unverified | Fetched live from the Zenodo API: Book, v1.0, 2026-10-22, **CC BY-NC-ND 4.0**, open access, creator Arzoo, Shahira, contributor Cavalcanti, Letícia. Relation to the software recommended: `references`, not `isSupplementTo`. | `docs/BOOK_RELATIONSHIP.md` |
+| R2 | Book record unverified | Fetched live from the Zenodo API: Book, v1.0 (2026-10-22) and the later v1.1 (2026-11-02, latest), both **CC BY-NC-ND 4.0**, open access, creator Arzoo, Shahira, contributor Cavalcanti, Letícia. Relation to the software recommended: `references`, not `isSupplementTo`. | `docs/BOOK_RELATIONSHIP.md` |
 | R3 | "Scientifically validated" and "verified against FlyBase" wording | Replaced with "research-informed" design, technical testing, "compiled from FlyBase records and checked by the developer (not independently reviewed)". | Genetics Lab README, UI, footer, `fruit-fly-biology` byline |
 | R4 | Live Supabase/Turnstile/analytics/fonts/CDN/map/video in the archived software | Removed by asserted build transformations; page-flip vendored; links made relative. Automated test: zero external requests, works from `file://` | `docs/ARCHIVAL_EDITION.md`, `tests/site` |
 | R5 | Missing images / nonfunctional pages in the archive | Full edition keeps the illustrations used by pages; placeholder edition generates same-size placeholders; tests assert no broken images on every page | `docs/TESTING.md` |

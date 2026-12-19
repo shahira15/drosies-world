@@ -286,8 +286,18 @@ def section_cards(group, heading):
             % (group, group, group, ICON[group], esc(heading), GROUP_INTRO[group], "".join(card(r) for r in rs)))
 
 
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+def _long_date(iso):
+    y, m, d = iso.split("-")
+    return "%d %s %s" % (int(d), _MONTHS[int(m) - 1], y)
+def _prev_versions_html():
+    if not BOOK_PREVIOUS:
+        return ""
+    return " (earlier: " + "; ".join('Version %s, published %s, <a href="https://doi.org/%s" rel="noopener">https://doi.org/%s</a>' % (v["version"], _long_date(v["published_date"]), v["doi"], v["doi"]) for v in BOOK_PREVIOUS) + ")"
+
 NAV = ('<a href="/">Home</a><a href="/science-activities/">Science Activities</a>'
        '<a class="nav-conf" href="/scientific-conference.html" aria-label="Scientific Conference">Conference<span class="nav-new" aria-hidden="true" data-label="New"></span></a>'
+       '<a class="nav-conf" href="/scientists.html" aria-label="Scientists Read Drosie">Scientists<span class="nav-new" aria-hidden="true" data-label="New"></span></a>'
        '<a href="/fruit-fly-biology/">Fruit Fly Biology</a><a href="/teacher-resources/">For Teachers</a><a href="/storybook.html">Storybook</a>'
        '<a href="/lab/">Secret Fly Lab</a><a href="/drosie-genetics-lab/">Genetics Lab</a><a href="/discoveries.html">Discoveries</a><a href="/team.html">Team</a>')
 
@@ -371,7 +381,7 @@ def page():
 <p class="group-intro">Each resource is labelled by what actually exists today, so you can cite it accurately.</p>
 <div class="status-grid">
 <article class="status-card"><span class="badge badge-pub">Published web resources</span><h3>Live on drosiesworld.com</h3><p>Every resource cited on this page is freely available at the URL shown. Websites change: cite the URL with your access date. These resources are self-published and have not been independently peer reviewed.</p></article>
-<article class="status-card"><span class="badge badge-archived">Archived with a DOI</span><h3>The storybook</h3><p><em>Drosie, the Fruit Fly</em> (Version 1.0, published 22 October 2026) is archived on Zenodo: <a href="https://doi.org/{BOOK_DOI}" rel="noopener">https://doi.org/{BOOK_DOI}</a>, under the open licence {esc(BOOK_LICENSE)}. It is the only DOI currently listed for Drosie's World, and it identifies the book only. <a href="#storybook">Jump to its citations.</a></p></article>
+<article class="status-card"><span class="badge badge-archived">Archived with a DOI</span><h3>The storybook</h3><p><em>Drosie, the Fruit Fly</em> (Version {BOOK_VERSION}, published {_long_date(PUB_DATE)}) is archived on Zenodo: <a href="https://doi.org/{BOOK_DOI}" rel="noopener">https://doi.org/{BOOK_DOI}</a>, under the open licence {esc(BOOK_LICENSE)}. Formal citations on this page use this version-specific DOI. To read or download the book, <a href="{BOOK_LATEST_URL}" rel="noopener">{BOOK_LATEST_URL}</a> (the concept DOI) always opens the latest published version{_prev_versions_html()}. These DOIs identify the book only; they are the only DOIs currently listed for Drosie's World. <a href="#storybook">Jump to its citations.</a></p></article>
 {software_status()}
 <article class="status-card status-future" id="future-publications"><span class="badge badge-future">Not yet available</span><h3>Future scholarly publications</h3><p>No journal article, preprint or conference paper about Drosie's World is listed on this page. If one is published, it will be added here with its own citation and DOI.</p></article>
 </div></div></section>
@@ -397,7 +407,7 @@ def page():
 <section class="hub-section" id="notes" aria-labelledby="notes-h"><div class="container narrow">
 <h2 id="notes-h"><span class="h-ico" aria-hidden="true">🧭</span>Using these citations well</h2>
 <ul>
-<li><strong>Dates.</strong> Only the storybook has a verified publication date (22 October 2026, Version 1.0, on Zenodo). Each citation style gets the level of detail it expects: year in APA and Chicago, full date in MLA, BibTeX and RIS. Every other resource is cited as undated (<em>n.d.</em>) with your access date; no date has been inferred from copyright notices or repository history.</li>
+<li><strong>Dates.</strong> Only the storybook has a verified publication date ({_long_date(PUB_DATE)}, Version {BOOK_VERSION}, on Zenodo). Each citation style gets the level of detail it expects: year in APA and Chicago, full date in MLA, BibTeX and RIS. Every other resource is cited as undated (<em>n.d.</em>) with your access date; no date has been inferred from copyright notices or repository history.</li>
 <li><strong>Author.</strong> The creator is {esc(AUTHOR_FULL)} (APA: {esc(AUTHOR_APA)}). The Zenodo record for the storybook lists the creator as "{esc(BOOK_CREATOR)}", so storybook citations follow the record. Contributor credits, including the storybook illustrator and reviewers, are on the <a href="/team.html">Team page</a>.</li>
 <li><strong>Illustrations.</strong> The storybook is illustrated by {esc(ILLUSTRATOR)}, who is credited in each storybook citation. Citing the book does not grant permission to reproduce its artwork beyond the terms of its published licence. Contact the creator through the <a href="/team.html">Team page</a> about any other reuse.</li>
 <li><strong>Simulations are not data.</strong> Games and simulators produce simulated outcomes for learning. Cite them as tools, and do not present their output as experimental results. Descriptions of fruit fly biology are drawn from published sources listed on the <a href="/fruit-fly-biology/#references">Fruit Fly Biology page</a>; cite those primary sources for scientific claims.</li>

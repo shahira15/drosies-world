@@ -183,7 +183,7 @@ Use the citation hub at [`/cite/`](cite/index.html) (APA, MLA, Chicago, BibTeX, 
 
 > Arzoo, S. H. (2026). *Drosie's World: An Interactive Educational Software Platform for Entomology and Scientific Inquiry* (Version 1.0.0) [Computer software]. Drosie's World. https://drosiesworld.com
 
-The companion storybook is a separate scholarly output with its own DOI, verified against the Zenodo record: <https://doi.org/10.5281/zenodo.23550876> (see [`docs/BOOK_RELATIONSHIP.md`](docs/BOOK_RELATIONSHIP.md)). The creator's ORCID is intentionally left blank until the author supplies a verified identifier.
+The companion storybook is a separate scholarly output with its own DOI, verified against the Zenodo records. The default citation is **version 1.1**: <https://doi.org/10.5281/zenodo.23896372>. The concept DOI <https://doi.org/10.5281/zenodo.23550875> always opens the latest version (use it for general download links), and version 1.0 (<https://doi.org/10.5281/zenodo.23550876>) is retained for readers who used that edition (see [`docs/BOOK_RELATIONSHIP.md`](docs/BOOK_RELATIONSHIP.md)). The creator's ORCID is intentionally left blank until the author supplies a verified identifier.
 
 ## AI-assisted development
 

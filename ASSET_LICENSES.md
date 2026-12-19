@@ -8,7 +8,7 @@ Status: **DRAFT. Nothing in this file has been finalised.** It records what the 
 |---|---|---|
 | The author is the project creator and directs the scientific and educational development. | Author, 2026-11-24 | n/a |
 | The author **has obtained artwork rights from Letícia Cavalcanti**, illustrator of *Drosie, the Fruit Fly*. | **Creator-provided confirmation, 2026-11-24.** | **No.** No contract, assignment or licence document is in the repository. |
-| The companion book "Drosie, the Fruit Fly" (Zenodo DOI 10.5281/zenodo.23550876) is published **open access under CC BY-NC-ND 4.0**; creator Arzoo, Shahira; contributor Cavalcanti, Letícia (type "Other"). | Zenodo API record, fetched live 2026-11-24 | **Yes** (record read directly) |
+| The companion book "Drosie, the Fruit Fly" (Zenodo; version 1.1 DOI 10.5281/zenodo.23896372 is the default citation; concept DOI 10.5281/zenodo.23550875 always opens the latest version; version 1.0 is 10.5281/zenodo.23550876) is published **open access under CC BY-NC-ND 4.0** on both versions; creator Arzoo, Shahira; contributor Cavalcanti, Letícia (type "Other"). | Zenodo API records, fetched live (1.0 on 2026-11-24; 1.1 on 2026-12-19) | **Yes** (record read directly) |
 
 ### Contractual scope that a human must verify before any upload (checklist)
 

@@ -31,7 +31,7 @@ All experimental data in the software are simulated. The release documents techn
 
 Rights. Software code is proposed for the MIT licence (see the archive's licence files). The Drosie's World name and logo, the Drosie mascot and character designs, and the storybook illustrations (by Letícia Cavalcanti) are not covered by that licence; see ASSET_LICENSES.md in the archive. Photographs of people are not included.
 
-AI assistance. The platform was conceived and directed by its creator and developed with assistance from ChatGPT (OpenAI) and Claude Code (Anthropic); see docs/AI_DISCLOSURE.md. The companion storybook is a separate scholarly output deposited separately (DOI 10.5281/zenodo.23550876).
+AI assistance. The platform was conceived and directed by its creator and developed with assistance from ChatGPT (OpenAI) and Claude Code (Anthropic); see docs/AI_DISCLOSURE.md. The companion storybook is a separate scholarly output deposited separately (version 1.1, DOI 10.5281/zenodo.23896372; the concept DOI 10.5281/zenodo.23550875 always resolves to the latest version).
 
 ## Keywords
 educational software; science education; Drosophila melanogaster; fruit fly; entomology; genetics simulation; scientific inquiry; simulation; open educational resources; elementary education; JavaScript
@@ -42,11 +42,11 @@ English (eng)
 ## Related identifiers
 | Identifier | Scheme | Relation | Resource type |
 |---|---|---|---|
-| 10.5281/zenodo.23550876 | doi | references | publication-book |
+| 10.5281/zenodo.23896372 | doi | references | publication-book |
 | https://github.com/shahira15/drosies-world | url | isSupplementTo | software |
 | https://drosiesworld.com | url | isAlternateIdentifier |  |
 
-**Book relation:** the book record (verified live 2026-11-24: Book, v1.0, published 2026-10-22, **CC BY-NC-ND 4.0**, creator Arzoo, Shahira; contributor Cavalcanti, Letícia; it already lists `https://drosiesworld.com/` as *isSupplementedBy*) is treated as a distinct output related to the software. `references` is recommended rather than `isSupplementTo`; see `docs/BOOK_RELATIONSHIP.md` for the options and the optional reciprocal link. The relation vocabulary in the Zenodo form should be checked at upload time.
+**Book relation:** the book is treated as a distinct output related to the software. The related identifier is the **version-specific DOI of the latest verified version (1.1, `10.5281/zenodo.23896372`, published 2026-11-02)**, matching the default citation on the site. The concept DOI `10.5281/zenodo.23550875` (always the latest version) is the right choice for general download links; version 1.0 (`10.5281/zenodo.23550876`, published 2026-10-22) is retained for readers of that edition. Both versions are CC BY-NC-ND 4.0, creator Arzoo, Shahira, contributor Cavalcanti, Letícia, open access (verified live 2026-11-24 and 2026-12-19); the record lists `https://drosiesworld.com/` as *isSupplementedBy*. `references` is recommended rather than `isSupplementTo`; see `docs/BOOK_RELATIONSHIP.md`. **Date note for manual verification:** Zenodo states publication date 2026-11-02 for version 1.1 but shows the record was *created* (deposited) on 2026-12-15; citations use the stated publication date.
 
 ## Licence
 **Not set. [DECIDE]** Proposed (not in effect): MIT for eligible software code only; artwork, characters, name, logo and photographs excluded (`ASSET_LICENSES.md`, `docs/LICENSING_PROPOSAL.md`). A Zenodo record has one licence field: if the full edition is uploaded, make the exclusion prominent in the description (it is) and consider the sandbox trial to see how the licence label is displayed. Do not accept a default licence.

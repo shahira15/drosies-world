@@ -22,16 +22,17 @@
   "_license_note": "Software licence only. MIT is intended for eligible original code but is NOT yet applied (pending IP and third-party checks). The book's CC BY-NC-ND 4.0 is under book.license and is not affected. Educational-resource licensing is pending.",
   "book": {
     "title": "Drosie, the Fruit Fly",
-    "version": "1.0",
-    "doi": "10.5281/zenodo.23550876",
+    "version": "1.1",
+    "doi": "10.5281/zenodo.23896372",
     "publisher": "Zenodo",
     "illustrator": "Letícia Cavalcanti",
     "illustrator_note": "Illustrator attribution is preserved in every format. Artwork is used with the illustrator's permission; the licensing scope is as agreed with her and is not stated or extended here.",
     "needs_manual_verification": [
       "Creator name: the record lists 'Arzoo, Shahira'; the preferred professional name is 'Shahira Helal Arzoo'. Correct on Zenodo if desired (book citations follow the record until then).",
-      "ISBN recorded on Zenodo ('979-8--23424051-4'): malformed hyphenation. The 13 digits 9798234240514 do pass the ISBN-13 checksum, but the correct form must be confirmed against the book's ISBN assignment. Not used or corrected here."
+      "ISBN recorded on Zenodo ('979-8--23424051-4'): malformed hyphenation. The 13 digits 9798234240514 do pass the ISBN-13 checksum, but the correct form must be confirmed against the book's ISBN assignment. Not used or corrected here.",
+      "Publication date: record 23896372 states publication date 2026-11-02, but Zenodo shows the record was created on 2026-12-15. Citations use the stated publication date; confirm it is the intended one and correct the record if not."
     ],
-    "published_date": "2026-10-22",
+    "published_date": "2026-11-02",
     "creator_as_published": "Arzoo, Shahira",
     "_creator_note": "Zenodo's creator string. Book citations follow the record; platform/software metadata use the author's professional name (author.display_name). Discrepancy flagged for manual correction.",
     "concept_doi": "10.5281/zenodo.23550875",
@@ -41,11 +42,23 @@
     "access": "open",
     "language": "en",
     "resource_type": "Book",
-    "metadata_source": "https://zenodo.org/api/records/23550876",
+    "metadata_source": "https://zenodo.org/api/records/23896372",
     "isbn_on_zenodo": "979-8--23424051-4",
     "isbn_status": "Flagged: malformed hyphenation (double hyphen); not used anywhere and not corrected. Pending manual verification on the Zenodo record.",
     "verified_from_zenodo_api": [
-      "Title, creator string, affiliation, ORCID, publication date 2026-10-22, Version 1.0, resource type Book, contributor Letícia Cavalcanti, language English, version DOI and concept DOI, licence CC BY-NC-ND 4.0, open access, published (author-supplied from https://zenodo.org/api/records/23550876; not re-fetched by the tooling)"
+      "Version 1.1 (record 23896372, fetched live 2026-12-19): title, creator string, affiliation, ORCID, publication date 2026-11-02, Version 1.1, resource type Book, contributor Letícia Cavalcanti, language English, version DOI, concept DOI 10.5281/zenodo.23550875, licence CC BY-NC-ND 4.0, open access, published; one file ('Drosie, the fruit fly v3.pdf'). The concept DOI resolves to this record.",
+      "Version 1.0 (record 23550876, fetched live): published 2026-10-22, same creator, contributor and licence; retained under previous_versions."
+    ],
+    "record_id": 23896372,
+    "latest_url": "https://doi.org/10.5281/zenodo.23550875",
+    "_latest_note": "General download/read links use latest_url (the concept DOI, which always resolves to the latest published version). Formal citations use the version-specific doi, version and published_date above (the latest verified version).",
+    "previous_versions": [
+      {
+        "version": "1.0",
+        "doi": "10.5281/zenodo.23550876",
+        "published_date": "2026-10-22",
+        "metadata_source": "https://zenodo.org/api/records/23550876"
+      }
     ]
   },
   "software": {

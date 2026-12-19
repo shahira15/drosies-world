@@ -49,7 +49,7 @@ Some JavaScript files exist mostly to draw Drosie and Dr. Maya (for example `lab
 - A Zenodo record has **one** licence field. Set the **software record** to the Layer A licence **and** keep Layer C/D material out of it (the build script already excludes it). The record description states the exclusion. If the full website including artwork were uploaded under MIT, the artwork would be presented as MIT-licensed; that must not happen.
 - Do **not** accept Zenodo's default licence (it may default to CC BY 4.0). The draft `.zenodo.json` deliberately omits `license` so the omission cannot be missed.
 - If artwork should be archived, make a **separate** record (restricted or open under its own terms) after the rights questions are settled.
-- The existing book record (DOI 10.5281/zenodo.23550876) already has a licence the author must check: if it is open (for example CC BY), the illustrations in that record are already reusable on those terms and "all rights reserved" cannot be claimed for those exact files.
+- The existing book records (concept DOI 10.5281/zenodo.23550875; versions 1.0 and 1.1, both CC BY-NC-ND 4.0) already have a licence the author must check: if it is open (for example CC BY), the illustrations in that record are already reusable on those terms and "all rights reserved" cannot be claimed for those exact files.
 
 ## Decisions the author must make (checklist)
 
