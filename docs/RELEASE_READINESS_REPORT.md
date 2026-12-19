@@ -41,6 +41,14 @@ Other blockers (S-1 privacy/backend, S-3 children's privacy, SC-1 independent sc
 
 PR #16 now contains its own `cite/index.html`, `tools/build_cite.py` and `CITATION.cff`. PR #17 (`feature/scholarly-citation-hub`) provides a second citation hub with a single metadata source. A merge rehearsal shows **25 overlapping files**, with content conflicts in `CITATION.cff`, `cite/index.html` and about 15 pages. Two competing hubs must not both land. Keep one as canonical and drop the other's `cite/` files, generator and tests before merging either PR.
 
+## 1E. Update 2026-12-19: reconciled with `main`, book version 1.1, ZIPs rebuilt
+
+- **Merged to `main` and live:** PR #18 (Scientists Read Drosie) and PR #19 (book links and citations). This branch was reconciled with `main`; the published Scientists page is the canonical version and the older copy (and its fixture file) was removed.
+- **Book versions:** Zenodo has **version 1.1** (DOI 10.5281/zenodo.23896372, publication date stated as 2026-11-02, record created 2026-12-15) in addition to version 1.0 (10.5281/zenodo.23550876, 2026-10-22). The concept DOI 10.5281/zenodo.23550875 resolves to 1.1. The author approved 1.1 as the default citation (1.0 retained) and the **publication date recorded on Zenodo**. The publication-versus-deposit-date difference is recorded for manual verification (`tools/citation/VERIFICATION_CHECKLIST.md`, `docs/BOOK_RELATIONSHIP.md`). `.zenodo.json` now references the 1.1 DOI; related documents were updated.
+- **Archival ZIPs rebuilt locally** from this reconciled branch (not deposited): both reproducible in place and from a fresh clone; see `release/BUILD_VERIFICATION.md` for checksums and `docs/TESTING.md` section 3 for results. **No Zenodo deposit was created or changed; a deposit still needs the author's explicit approval and the open decisions in sections 3 to 6 below.**
+- **New finding:** the live `/cite/` page's "Download CITATION.cff" link currently returns 404 because `cite/CITATION.cff` was never committed to `main` (the generator writes it). This branch tracks the file, so merging PR #16 fixes the link; a one-file fix to `main` is possible sooner.
+- **Still open from earlier passes:** the contrast and date-field accessibility findings (D-8), and all items in sections 3 to 6.
+
 ## 1D. Final decisions and verified book metadata (author, 2026-11-24)
 
 Book metadata below was first supplied by the author from `https://zenodo.org/api/records/23550876` (version 1.0). It has since been **re-fetched live by the assistant (2026-12-19), which also found version 1.1** (record 23896372); the table now shows the latest version, and version 1.0 is retained. It supersedes earlier "could not verify" wording (R2, B-2, D-4).

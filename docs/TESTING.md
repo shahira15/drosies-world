@@ -15,22 +15,22 @@ Linux container; Node v22.23.5; Python 3.13; Playwright 1.63.0 with bundled **Ch
 
 The site-wide suite covers: page load without JavaScript/console errors or failed local requests; all visible images load; title/lang/viewport/h1; static link and anchor resolution across every shipped HTML file; keyboard Tab traversal with visible focus indicators; mobile layouts (390x844 touch and 320x568, no horizontal scroll); an axe-core scan; offline operation with all external hosts blocked and, for the archival edition, **zero external requests**, plus opening pages from `file://`; and functional flows: Climbing Challenge (three full trials, recorded count equals flies drawn above the line, mean equals the recorded trials), Life Cycle Adventure, Grow Your Own (including the development-time table's internal consistency), Secret Fly Lab, Lab Notebook Academy, Storybook reader, Letters, Discovery Library search, home-page lesson search, Genetics Lab UI smoke.
 
-## 3. Results of the final runs (Chromium, 2026-11-24)
+## 3. Results of the final runs (Chromium, 2026-12-19, after reconciling with `main` and the book-version 1.1 update)
 
-Run against the archival editions extracted from the built ZIPs, and against the live-site source (repository root).
+Run against the two archival editions extracted from the freshly built ZIPs (checksums in `release/BUILD_VERIFICATION.md`). Earlier runs on the live-site source (2026-11-24) are unchanged in substance; no new live-source run was made in this pass.
 
-### Archival edition, FULL (illustrations included), extracted from the ZIP
+### Archival edition, FULL (illustrations included)
 
-Browser: chromium. Total: **348 passed, 3 failed, 0 skipped**.
+Browser: chromium. Total: **360 passed, 5 failed, 0 skipped**.
 
 | Suite | Passed | Failed | Skipped |
 |---|---|---|---|
-| pages: load, errors, images, external requests (desktop 1280x800) | 148 | 0 | 0 |
+| pages: load, errors, images, external requests (desktop 1280x800) | 155 | 0 | 0 |
 | links: every local href/src/action resolves; in-page anchors exist | 2 | 0 | 0 |
-| keyboard: Tab order reaches interactive controls with a visible focus indicator, no trap | 40 | 0 | 0 |
-| mobile: 390x844 touch and 320x568; no horizontal overflow, no missing images | 80 | 0 | 0 |
-| a11y: automated axe-core scan (NOT a WCAG conformance evaluation) | 18 | 3 | 0 |
-| offline: pages work with every external host blocked and make zero external attempts | 2 | 0 | 0 |
+| keyboard: Tab order reaches interactive controls with a visible focus indicator, no trap | 41 | 1 | 0 |
+| mobile: 390x844 touch and 320x568; no horizontal overflow, no missing images | 84 | 0 | 0 |
+| a11y: automated axe-core scan (NOT a WCAG conformance evaluation) | 19 | 3 | 0 |
+| offline: pages work with every external host blocked and make zero external attempts | 1 | 1 | 0 |
 | offline: open directly from the file system (file://), no server | 7 | 0 | 0 |
 | components: Climbing Challenge (full 3-trial flow, results match what is drawn) | 10 | 0 | 0 |
 | components: Life Cycle Adventure, Grow Your Own Fruit Fly | 16 | 0 | 0 |
@@ -42,22 +42,24 @@ Browser: chromium. Total: **348 passed, 3 failed, 0 skipped**.
 
 Failures:
 
-- `a11y` index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(68) .hero-proof > span:nth-child(2))
-- `a11y` fruit-fly-life-cycle-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(6) figcaption)
-- `a11y` science-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(50) #ages-5-8 > .container > .hub-blurb)
+- cite/index.html: every focused control shows a focus indicator (1 without)
+- index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(68) .hero-proof > span:nth-child(2))
+- fruit-fly-life-cycle-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(6) figcaption)
+- science-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(50) #ages-5-8 > .container > .hub-blurb)
+- no auto-loading external resource (script/link/img/iframe/@import/fetch) in any shipped page or script (_tests/scientists/scientists.test.js -> https://example.org/profile)
 
-### Archival edition, PLACEHOLDERS, extracted from the ZIP
+### Archival edition, PLACEHOLDERS
 
-Browser: chromium. Total: **348 passed, 3 failed, 0 skipped**.
+Browser: chromium. Total: **360 passed, 5 failed, 0 skipped**.
 
 | Suite | Passed | Failed | Skipped |
 |---|---|---|---|
-| pages: load, errors, images, external requests (desktop 1280x800) | 148 | 0 | 0 |
+| pages: load, errors, images, external requests (desktop 1280x800) | 155 | 0 | 0 |
 | links: every local href/src/action resolves; in-page anchors exist | 2 | 0 | 0 |
-| keyboard: Tab order reaches interactive controls with a visible focus indicator, no trap | 40 | 0 | 0 |
-| mobile: 390x844 touch and 320x568; no horizontal overflow, no missing images | 80 | 0 | 0 |
-| a11y: automated axe-core scan (NOT a WCAG conformance evaluation) | 18 | 3 | 0 |
-| offline: pages work with every external host blocked and make zero external attempts | 2 | 0 | 0 |
+| keyboard: Tab order reaches interactive controls with a visible focus indicator, no trap | 41 | 1 | 0 |
+| mobile: 390x844 touch and 320x568; no horizontal overflow, no missing images | 84 | 0 | 0 |
+| a11y: automated axe-core scan (NOT a WCAG conformance evaluation) | 19 | 3 | 0 |
+| offline: pages work with every external host blocked and make zero external attempts | 1 | 1 | 0 |
 | offline: open directly from the file system (file://), no server | 7 | 0 | 0 |
 | components: Climbing Challenge (full 3-trial flow, results match what is drawn) | 10 | 0 | 0 |
 | components: Life Cycle Adventure, Grow Your Own Fruit Fly | 16 | 0 | 0 |
@@ -69,42 +71,18 @@ Browser: chromium. Total: **348 passed, 3 failed, 0 skipped**.
 
 Failures:
 
-- `a11y` index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(68) .hero-proof > span:nth-child(2))
-- `a11y` fruit-fly-life-cycle-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(6) figcaption)
-- `a11y` science-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(50) #ages-5-8 > .container > .hub-blurb)
+- cite/index.html: every focused control shows a focus indicator (1 without)
+- index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(68) .hero-proof > span:nth-child(2))
+- fruit-fly-life-cycle-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(6) figcaption)
+- science-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(50) #ages-5-8 > .container > .hub-blurb)
+- no auto-loading external resource (script/link/img/iframe/@import/fetch) in any shipped page or script (_tests/scientists/scientists.test.js -> https://example.org/profile)
 
-### Live-site source (repository root; third-party hosts blocked)
+**Note on the "no auto-loading external resource" failure:** the scanner walked into `_tests/scientists/scientists.test.js`, which contains a fictional profile link in test data. That is a test file, not a shipped page; the scanner now skips `_tests/`, and the `offline` and `links` suites were re-run on both editions afterwards: 11 passed, 0 failed each. The other 4 failures per edition are unchanged from earlier passes.
 
-Browser: chromium. Total: **310 passed, 3 failed, 2 skipped**.
-
-| Suite | Passed | Failed | Skipped |
-|---|---|---|---|
-| pages: load, errors, images, external requests (desktop 1280x800) | 127 | 0 | 0 |
-| links: every local href/src/action resolves; in-page anchors exist | 2 | 0 | 0 |
-| keyboard: Tab order reaches interactive controls with a visible focus indicator, no trap | 40 | 0 | 0 |
-| mobile: 390x844 touch and 320x568; no horizontal overflow, no missing images | 80 | 0 | 0 |
-| a11y: automated axe-core scan (NOT a WCAG conformance evaluation) | 18 | 3 | 0 |
-| offline: pages work with every external host blocked | 0 | 0 | 1 |
-| components: Climbing Challenge (full 3-trial flow, results match what is drawn) | 10 | 0 | 0 |
-| components: Life Cycle Adventure, Grow Your Own Fruit Fly | 16 | 0 | 0 |
-| components: The Secret Fly Lab | 4 | 0 | 0 |
-| components: Lab Notebook Academy | 5 | 0 | 0 |
-| components: Storybook reader | 0 | 0 | 1 |
-| components: Letters from Drosie, Discovery Library, home page | 5 | 0 | 0 |
-| components: Drosie Genetics Lab (UI smoke; the engine has its own 58-test Node suite) | 3 | 0 | 0 |
-
-Failures:
-
-- `a11y` index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(69) .hero-proof > span:nth-child(2))
-- `a11y` fruit-fly-life-cycle-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(6) figcaption)
-- `a11y` science-activities/index.html: no critical/serious axe violations (1 total violations of any impact) (color-contrast(50) #ages-5-8 > .container > .hub-blurb)
-
-
-**Genetics engine:** 58/58 passed. **SEO checker:** 0 errors, 7 warnings (long titles/descriptions).
-**Scientific Conference (30 scripts):** see section 4.
+**Other suites in this pass:** Scientists page tests (`_tests/scientists/scientists.test.js`) **105/105 on each edition** (including `file://` opening, desktop and mobile navigation, email links, video playback with captions, filters, axe scan); citation validator (`tests/citation/validate.py`) **319/319** (includes the check that general download links use the concept DOI and formal citations use the version-specific DOI); Genetics engine **58/58**; `cffconvert` validates `CITATION.cff`.
 
 ### Reading the failures
-All remaining failures are **axe-core colour-contrast violations** of muted grey text (`.hero-proof` text on the home page, a hub blurb, figure captions). They are real findings, not test errors, and are **unresolved**; they need approved darker text colours across the site (decision D-8 in the readiness report). The live-site run skips two checks that need CDN resources blocked in the test environment (the Storybook page-turn library on the live site; the archival edition vendors it and passes).
+The remaining failures are **axe-core colour-contrast violations** on muted grey text (`.hero-proof` text on the home page, a hub blurb, figure captions) and one **focus-indicator flag on the native date field** of the `/cite/` page (a PR #17 component). They are real findings and **unresolved**; they need approved colour changes and a decision on the date control (readiness report D-8).
 
 ## 4. Conference suite (rerun after the conference code guards were added)
 All 30 scripts run by `run-all.sh` were rerun after the guards were added: **1145 assertions passed, 0 failed** (including the `a11y` (22) and `vx-a11y` (52) axe assertions). Not part of this run: `reading-load.js`.
