@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "about": "Data for scientists.html (Scientists Read Drosie). Edit this file to add videos; see docs/SCIENTISTS_GUIDE.md. Copy entries from data/scientists.template.json. Only entries with permissionConfirmed set to true are shown.",
+  "filters": {
+    "topics": [
+      "Genetics",
+      "Neuroscience",
+      "Development and Aging",
+      "Behavior",
+      "Evolution and Ecology",
+      "Entomology",
+      "Microbiology and Health",
+      "Science Education and Outreach",
+      "Other"
+    ],
+    "categories": ["Read with Drosie", "Ask a Scientist", "Meet a Scientist"],
+    "languages": ["English"]
+  },
+  "creatorVideo": {
+    "title": "",
+    "src": "",
+    "url": "",
+    "poster": "",
+    "captions": "",
+    "captionsLang": "en",
+    "captionsLabel": "English",
+    "transcript": "",
+    "transcriptUrl": ""
+  },
+  "scientists": []
+}

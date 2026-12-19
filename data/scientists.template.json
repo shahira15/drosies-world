@@ -1,0 +1,32 @@
+{
+  "about": "TEMPLATE ONLY. Copy ONE object from the list below into the \"scientists\" list of data/scientists.json (add a comma between entries). Replace every <angle-bracket> value with real information that the scientist has approved. Delete lines you do not need (the optional ones). Never publish anything without the scientist's written permission.",
+  "scientistEntry": {
+    "id": "<unique-lowercase-id-with-dashes>",
+    "permissionConfirmed": false,
+    "name": "<Full name as the scientist wants it shown>",
+    "affiliation": "<Institution or organisation, as the scientist states it>",
+    "position": "<Optional: e.g. PhD student, Professor, Science educator>",
+    "country": "<Country>",
+    "researchInterests": ["<interest 1>", "<interest 2>"],
+    "topics": ["<one or more of the topics listed in filters.topics>"],
+    "category": "<Read with Drosie | Ask a Scientist | Meet a Scientist>",
+    "language": "<Language of the video, e.g. English>",
+    "videoTitle": "<Title of the video>",
+    "video": {
+      "src": "<videos/file-name.mp4 (a file you uploaded)  OR leave empty and use url>",
+      "url": "<https://www.youtube.com/watch?v=... OR https://vimeo.com/... (unlisted is fine)  OR leave empty and use src>",
+      "poster": "<Optional: images/scientists/poster-name.webp>",
+      "captions": "<Optional but recommended: videos/file-name-en.vtt>",
+      "captionsLang": "<en>",
+      "captionsLabel": "<English>",
+      "transcript": "<Optional: the transcript text; use \\n\\n between paragraphs>",
+      "transcriptUrl": "<Optional alternative: videos/file-name-transcript.txt>"
+    },
+    "bio": "<Two to four friendly sentences written or approved by the scientist>",
+    "photo": "<Optional: images/scientists/name.webp (only with the person's permission)>",
+    "photoPermission": false,
+    "photoAlt": "<Optional: short description of the photo>",
+    "profileUrl": "<Optional: https://... professional profile chosen by the scientist>",
+    "profileLabel": "<Optional: e.g. Lab website, ORCID, Google Scholar>"
+  }
+}
