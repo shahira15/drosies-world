@@ -1,1 +1,7 @@
 __pycache__/
+
+# Scientists Read Drosie: never commit unreviewed submissions, consent emails or contributors' personal data
+incoming/
+submissions/
+consent/
+_incoming/

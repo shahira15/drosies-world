@@ -43,3 +43,6 @@
 }
 @media(min-width:1231px){.nav-links{gap:20px}}
 @media(min-width:701px){.nav-links a,.drosie-games-menu>summary{white-space:nowrap}}
+
+/* Keep the longer main navigation on one line between the burger breakpoint and wide desktops */
+@media(min-width:1181px) and (max-width:1340px){.nav-links{gap:12px}.nav-links>a,.nav-links summary{font-size:12.5px}}
