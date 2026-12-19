@@ -138,9 +138,9 @@ for r in RS.R:
     if "SoftwareApplication" in ts:
         ok(d["applicationCategory"] and d["operatingSystem"] and d["offers"]["price"] == "0", "%s: SoftwareApplication required props" % r["id"])
     if r["id"] == "storybook":
-        ok(d["datePublished"] == "2026-10-22" and d["sameAs"] == "https://doi.org/" + RS.BOOK_DOI and d["license"].endswith("/by-nc-nd/4.0/"), "storybook: datePublished 2026-10-22, Zenodo DOI, CC BY-NC-ND 4.0 licence URL")
+        ok(d["datePublished"] == RS.PUB_DATE and d["sameAs"] == "https://doi.org/" + RS.BOOK_DOI and d["license"].endswith("/by-nc-nd/4.0/"), "storybook: datePublished (record date), version Zenodo DOI, CC BY-NC-ND 4.0 licence URL")
         ok(d["illustrator"]["name"] == "Letícia Cavalcanti", "storybook: illustrator preserved in JSON-LD")
-        ok(m.get("citation_publication_date") == "2026/10/22" and m.get("citation_doi") == RS.BOOK_DOI and m.get("citation_author") == "Arzoo, Shahira", "storybook: dated meta, DOI, creator string as published on the record")
+        ok(m.get("citation_publication_date") == RS.PUB_DATE.replace("-", "/") and m.get("citation_doi") == RS.BOOK_DOI and m.get("citation_author") == "Arzoo, Shahira", "storybook: dated meta, DOI, creator string as published on the record")
     else:
         ok("datePublished" not in d and "copyrightYear" not in d and "dateCreated" not in d, "%s: no inferred publication/copyright date in JSON-LD" % r["id"])
         ok("citation_publication_date" not in m, "%s: no citation_publication_date meta" % r["id"])
@@ -159,18 +159,27 @@ ok(orcid_ok("0009-0009-8947-7828"), "ORCID checksum valid")
 ok("979-8--23424051-4" not in allsrc and "9798234240514" not in allsrc, "malformed ISBN is not published or 'corrected' anywhere in generated outputs")
 meta = json.load(open(os.path.join(ROOT, "tools/citation/metadata.json"), encoding="utf-8"))
 ok(meta["author"]["orcid"] == "https://orcid.org/0009-0009-8947-7828" and meta["license"] is None and meta["software"]["doi"] is None and meta["software"]["version"] is None and meta["educational_content_license"] is None, "metadata.json: ORCID set; software DOI/version/licence and educational licence unset")
-ok(meta["book"]["license"] == "CC BY-NC-ND 4.0" and meta["book"]["published_date"] == "2026-10-22" and meta["book"]["concept_doi"] == "10.5281/zenodo.23550875" and meta["book"]["creator_as_published"] == "Arzoo, Shahira", "metadata.json: confirmed book record fields")
+ok(meta["book"]["license"] == "CC BY-NC-ND 4.0" and meta["book"]["published_date"] == "2026-11-02" and meta["book"]["version"] == "1.1" and meta["book"]["doi"] == "10.5281/zenodo.23896372" and meta["book"]["latest_url"] == "https://doi.org/10.5281/zenodo.23550875" and [v["doi"] for v in meta["book"]["previous_versions"]] == ["10.5281/zenodo.23550876"] and meta["book"]["concept_doi"] == "10.5281/zenodo.23550875" and meta["book"]["creator_as_published"] == "Arzoo, Shahira", "metadata.json: confirmed book record fields")
 ok(meta["author"]["display_name"] == "Shahira Helal Arzoo" and meta["author"]["apa_name"] == "Arzoo, S. H.", "author name standardised (Shahira Helal Arzoo / Arzoo, S. H.)")
 ck = read("tools/citation/VERIFICATION_CHECKLIST.md")
-ok(len(meta["book"]["needs_manual_verification"]) == 2 and "ISBN" in ck and "979-8--23424051-4" in ck and "name" in ck.lower(), "checklist flags the name discrepancy and the malformed ISBN (verbatim, uncorrected)")
-dois = {d.rstrip(".") for d in re.findall(r"10\.\d{4,9}/[^\s\"'<>)\]},]+", allsrc)}; ok(dois == {RS.BOOK_DOI, RS.CONCEPT_DOI}, "only the book's version and concept DOIs appear (no software DOI): %s" % dois)
+ok(len(meta["book"]["needs_manual_verification"]) == 3 and "ISBN" in ck and "979-8--23424051-4" in ck and "name" in ck.lower(), "checklist flags the name discrepancy and the malformed ISBN (verbatim, uncorrected)")
+dois = {d.rstrip(".") for d in re.findall(r"10\.\d{4,9}/[^\s\"'<>)\]},]+", allsrc)}; ok(dois == {RS.BOOK_DOI, RS.CONCEPT_DOI} | {v["doi"] for v in RS.BOOK_PREVIOUS}, "only the book's latest-version, concept and earlier-version DOIs appear (no software DOI): %s" % dois)
+print("\n== Book links: general download links use the concept DOI; formal citations use the version DOI")
+CONCEPT = "https://doi.org/" + RS.CONCEPT_DOI; VERSION = "https://doi.org/" + RS.BOOK_DOI
+for f in ("index.html", "scientists.html"):
+    h = read(f)
+    for m in re.finditer(r'<a\b[^>]*href="(https://doi\.org/10\.5281/zenodo\.\d+)"[^>]*>(.*?)</a>', h, re.S):
+        if re.search(r"download|pdf|read the book", re.sub(r"<[^>]+>", " ", m.group(2)), re.I):
+            ok(m.group(1) == CONCEPT, "%s: book download link '%s' points to the concept DOI" % (f, " ".join(re.sub(r"<[^>]+>", " ", m.group(2)).split())[:40]))
+ok("(Version %s). Zenodo. %s" % (RS.BOOK_VERSION, VERSION) in read("index.html"), "home page formal citation uses the latest version-specific DOI and version")
+ok(RS.BOOK_LATEST_URL == CONCEPT and RS.BOOK_LATEST_URL in read("cite/index.html"), "cite page offers the concept DOI as the latest-version link")
 page = read("cite/index.html")
 ok("No software DOI is listed" in page and "Not yet available" in page, "software DOI section is a clearly-labelled placeholder")
 for bad in ("peer-reviewed by", "endorsed by", "proven effective", "evidence-based", "improves learning outcomes", "owned by Texas Tech"):
     ok(bad.lower() not in page.lower(), "page does not contain %r" % bad)
 ok("AI-assisted development disclosure" in page and "Claude Code" in page, "AI disclosure present")
 ok("not mean that Texas Tech University publishes, endorses, sponsors or owns" in page, "affiliation disclaimer present")
-ok("First committed" not in page and not re.search(r"\b2026-11-(02|22|23)\b", page), "no git-commit dates shown on the page")
+ok("First committed" not in page and not re.search(r"\b2026-11-(22|23)\b", page), "no git-commit dates shown on the page")
 ok(page.count("Not documented: cited as n.d.") == len(RS.R) - 1, "every non-storybook card says its date is not documented")
 import formats as FM
 for r in RS.R:
@@ -179,9 +188,9 @@ for r in RS.R:
 for fn in (FM.apa, FM.mla, FM.chicago, FM.bibtex, FM.ris, FM.endnote):
     ok("Cavalcanti" in fn(RS.BY_ID["storybook"], acc=False) or fn is FM.endnote and "Cavalcanti" in fn(RS.BY_ID["storybook"]), "illustrator credited in storybook %s" % fn.__name__)
 sb = RS.BY_ID["storybook"]
-ok(FM.apa(sb, acc=False).startswith("Arzoo, S. (2026). *Drosie, the Fruit Fly* (Version 1.0; L. Cavalcanti, Illus.)"), "APA storybook: record's author string (Arzoo, S.), year only, Illus. convention")
-ok("22 Oct. 2026" in FM.mla(sb) and "2026." in FM.chicago(sb) and "22 Oct" not in FM.chicago(sb) and "22" not in FM.apa(sb).split("Version")[0], "date detail follows each style: MLA full date, APA/Chicago year only")
-ok("date         = {2026-10-22}" in FM.bibtex(sb) and "month        = oct" in FM.bibtex(sb) and "DA  - 2026/10/22" in FM.ris(sb), "BibTeX/RIS carry the full date")
+ok(FM.apa(sb, acc=False).startswith("Arzoo, S. (2026). *Drosie, the Fruit Fly* (Version 1.1; L. Cavalcanti, Illus.)"), "APA storybook: record's author string (Arzoo, S.), year only, Illus. convention")
+ok("2 Nov. 2026" in FM.mla(sb) and "2026." in FM.chicago(sb) and "Nov" not in FM.chicago(sb) and "Nov" not in FM.apa(sb), "date detail follows each style: MLA full date, APA/Chicago year only")
+ok("date         = {2026-11-02}" in FM.bibtex(sb) and "month        = nov" in FM.bibtex(sb) and "DA  - 2026/11/02" in FM.ris(sb), "BibTeX/RIS carry the full date")
 ok("Arzoo, Shahira Helal" not in FM.bibtex(sb) and "Arzoo, Shahira Helal" in FM.bibtex(RS.BY_ID["secret-fly-lab"]), "storybook entries use the record's creator string; other entries use the professional name")
 ok("Illustrated by Letícia Cavalcanti" in read("cite/drosies-world-bibliography.ris") and "Let{\\'\\i}cia" in read("cite/drosies-world-bibliography.bib"), "illustrator attribution in downloadable RIS and BibTeX")
 ok("does not grant permission to reproduce" in page and "CC BY-NC-ND" in page and "reserved beyond permissions already granted" in page and "No open licence is declared" not in page, "page states the book licence, reserved rights and pending licences accurately")
@@ -210,7 +219,7 @@ ok(y["cff-version"] == "1.2.0" and y["title"] and y["authors"][0]["family-names"
 ok("doi" not in y and "date-released" not in y and "version" not in y and "license" not in y, "CFF has no software DOI/version/date/license")
 ok(y["authors"][0]["orcid"] == RS.ORCID and y["authors"][0]["given-names"] == "Shahira Helal", "CFF author: professional name + verified ORCID")
 ref = y["references"][0]
-ok(ref["doi"] == RS.BOOK_DOI and ref["license"] == "CC-BY-NC-ND-4.0" and ref["date-published"] == "2026-10-22" and ref["authors"][0]["given-names"] == "Shahira" and ref["authors"][0]["orcid"] == RS.ORCID, "CFF book reference: record author string, date, licence, ORCID, version DOI")
+ok(ref["doi"] == RS.BOOK_DOI and ref["license"] == "CC-BY-NC-ND-4.0" and ref["date-published"] == "2026-11-02" and ref["authors"][0]["given-names"] == "Shahira" and ref["authors"][0]["orcid"] == RS.ORCID, "CFF book reference: record author string, date, licence, ORCID, version DOI")
 cc = shutil.which("cffconvert") or os.environ.get("CFFCONVERT")
 if cc:
     r = subprocess.run([cc, "--validate", "-i", os.path.join(ROOT, "CITATION.cff")], capture_output=True, text=True)

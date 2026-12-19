@@ -35,6 +35,9 @@ ORCID = _A["orcid"]
 AUTHOR_ID = SITE + "/team.html#author"
 BOOK_DOI = _B["doi"]
 CONCEPT_DOI = _B["concept_doi"]
+BOOK_LATEST_URL = _B["latest_url"]            # general download/read links: always the latest published version
+BOOK_VERSION = _B["version"]
+BOOK_PREVIOUS = _B.get("previous_versions", [])
 BOOK_CREATOR = _B["creator_as_published"]
 BOOK_LICENSE = _B["license"]
 BOOK_LICENSE_SPDX = _B["license_spdx"]
@@ -79,7 +82,7 @@ add(id="platform", group="platform", short="Drosie's World (whole platform)",
     schema="WebSite", ages="5-8", note="Cite this entry when you refer to the platform as a whole.")
 
 add(id="storybook", group="storybook", short="Drosie, the Fruit Fly (storybook)",
-    title="Drosie, the Fruit Fly", medium="Illustrated storybook", version="1.0",
+    title="Drosie, the Fruit Fly", medium="Illustrated storybook", version=_B["version"],
     doi=BOOK_DOI, year=YEAR, date=PUB_DATE, creator=BOOK_CREATOR, illustrator=ILLUSTRATOR, url="https://doi.org/" + BOOK_DOI, read_url=SITE + "/storybook.html",
     file="storybook.html", first_commit="2026-11-02", ris="BOOK", bib="misc", publisher="Zenodo",
     desc="An illustrated children's storybook that follows Drosie the fruit fly through the life cycle, the laboratory and the discoveries scientists have made with fruit flies.",
