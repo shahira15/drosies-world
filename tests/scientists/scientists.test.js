@@ -40,7 +40,21 @@ const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/scientists-fixtur
   const nav = await p.locator('#navLinks a[href$="scientists.html"]').first().getAttribute('aria-current');
   L.ok(nav === 'page', 'Scientists link is in the main navigation and marked current');
   L.ok(t.errors.length === 0 && t.failed.length === 0, 'no JavaScript errors or failed local requests', t.errors.concat(t.failed).join(' | '));
+  if (process.env.EXPECT_NO_EXTERNAL === '1') L.ok(t.external.length === 0, 'archival edition: the page makes no external network request', [...new Set(t.external)].join(' | '));
   await t.context.close();
+
+  if (process.env.EXPECT_NO_EXTERNAL === '1') {
+    L.suite('scientists page: archival edition opened directly from the file system (offline, file://)');
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }); const errs = []; await ctx.route(/^https?:\/\//, r => { errs.push('external ' + r.request().url()); r.abort(); });
+    const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 120)); });
+    await pg.goto('file://' + path.join(L.ROOT, 'scientists.html')); await pg.waitForTimeout(800);
+    L.ok(errs.length === 0, 'loads with no errors and no external requests', errs.join(' | '));
+    L.ok(await pg.locator('#srd-error').isVisible() && /directly from a file/.test(await pg.locator('#srd-error').innerText()), 'explains clearly that the gallery data needs a web server in file mode');
+    L.ok((await pg.evaluate(() => [...document.images].filter(i => i.offsetParent !== null && (!i.complete || i.naturalWidth === 0)).length)) === 0, 'all images load from the archive');
+    const href2 = await pg.locator('a[href$="storybook.html"]').first().evaluate(a => a.href); L.ok(/^file:.*storybook\.html$/.test(href2), 'internal links are relative and resolve inside the archive', href2);
+    L.ok(/^mailto:drosiesworld@gmail\.com/.test(await pg.locator('#srd-mail').getAttribute('href')), 'the email button still works offline');
+    await ctx.close();
+  }
 
   /* ---------------- fixture data ---------------- */
   L.suite('scientists page: fictional fixture data (filters, players, validation)');
