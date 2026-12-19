@@ -1,11 +1,147 @@
 /* Tests for scientists.html (Scientists Read Drosie).
- *   node tests/scientists/scientists.test.js      (env: SITE_ROOT, BROWSER, EXPECT_NO_EXTERNAL, AXE_PATH; see tests/scientists/lib.js)
+ *   node _tests/scientists/scientists.test.js      (env: SITE_ROOT, BROWSER, EXPECT_NO_EXTERNAL, AXE_PATH; see tests/scientists/lib.js)
  * Part 1 uses the real data/scientists.json (expects the empty state). Part 2 swaps in a FICTIONAL fixture to exercise
  * filters, players, validation and escaping. The fixture is never shipped on the site.
  */
 const fs = require('fs'), path = require('path');
 const L = require('./lib');
-const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/scientists-fixture.json'), 'utf8');
+/* FICTIONAL TEST DATA. Lives only in this file, which sits in _tests/ (Jekyll/GitHub Pages never publishes folders starting with an underscore).
+ * The data and the test video are created in memory / in a temporary folder at run time; no fixture file exists in the repository. */
+const FIXTURE_OBJECT = {
+  "schemaVersion": 1,
+  "filters": {
+    "topics": [
+      "Genetics",
+      "Neuroscience",
+      "Behavior"
+    ],
+    "categories": [
+      "Read with Drosie",
+      "Ask a Scientist",
+      "Meet a Scientist"
+    ],
+    "languages": [
+      "English",
+      "Spanish"
+    ]
+  },
+  "creatorVideo": {
+    "title": "FIXTURE creator video",
+    "src": "videos/fixture-creator.webm",
+    "captions": "videos/fixture-creator.vtt",
+    "transcript": "Fixture creator transcript."
+  },
+  "scientists": [
+    {
+      "id": "fx-a",
+      "permissionConfirmed": true,
+      "name": "FIXTURE Scientist A <img src=x onerror=window.__xss=1>",
+      "affiliation": "Fixture University",
+      "position": "Test role",
+      "country": "Testland",
+      "researchInterests": [
+        "alpha",
+        "beta"
+      ],
+      "topics": [
+        "Genetics"
+      ],
+      "category": "Read with Drosie",
+      "language": "English",
+      "videoTitle": "Fixture video A",
+      "video": {
+        "src": "videos/fixture-a.webm",
+        "captions": "videos/fixture-a.vtt",
+        "captionsLang": "en",
+        "captionsLabel": "English",
+        "transcript": "First paragraph.\n\nSecond paragraph."
+      },
+      "bio": "Fictional test bio A.",
+      "photo": "images/scientists/nope.webp",
+      "photoPermission": false,
+      "profileUrl": "javascript:alert(1)"
+    },
+    {
+      "id": "fx-b",
+      "permissionConfirmed": true,
+      "name": "FIXTURE Scientist B",
+      "affiliation": "Fixture Institute",
+      "country": "Examplia",
+      "researchInterests": [
+        "gamma"
+      ],
+      "topics": [
+        "Neuroscience",
+        "Behavior"
+      ],
+      "category": "Ask a Scientist",
+      "language": "Spanish",
+      "videoTitle": "Fixture video B",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+        "transcriptUrl": "videos/fixture-b-transcript.txt"
+      },
+      "bio": "Fictional test bio B.",
+      "profileUrl": "https://example.org/profile",
+      "profileLabel": "Lab page"
+    },
+    {
+      "id": "fx-c",
+      "permissionConfirmed": true,
+      "name": "FIXTURE Scientist C",
+      "affiliation": "Fixture College",
+      "country": "Testland",
+      "topics": [
+        "Genetics",
+        "Behavior"
+      ],
+      "category": "Meet a Scientist",
+      "language": "English",
+      "videoTitle": "Fixture video C",
+      "video": {
+        "url": "https://vimeo.com/123456789",
+        "transcript": "Vimeo transcript."
+      },
+      "bio": "Fictional test bio C."
+    },
+    {
+      "id": "fx-d",
+      "permissionConfirmed": false,
+      "name": "FIXTURE Hidden D (no permission)",
+      "affiliation": "X",
+      "country": "X",
+      "topics": [
+        "Genetics"
+      ],
+      "category": "Meet a Scientist",
+      "language": "English",
+      "videoTitle": "Hidden",
+      "video": {
+        "src": "videos/d.webm"
+      },
+      "bio": "x"
+    },
+    {
+      "id": "fx-e",
+      "permissionConfirmed": true,
+      "name": "FIXTURE Broken E (bad video)",
+      "affiliation": "X",
+      "country": "X",
+      "topics": [
+        "Genetics"
+      ],
+      "category": "Meet a Scientist",
+      "language": "English",
+      "videoTitle": "Broken",
+      "video": {
+        "url": "https://evil.example/video"
+      },
+      "bio": "x"
+    }
+  ]
+};
+const FIXTURE_VTT = 'WEBVTT\n\n00:00.000 --> 00:02.000\nFixture caption line one.\n\n00:02.000 --> 00:03.000\nFixture caption line two.\n';
+const fixture = JSON.stringify(FIXTURE_OBJECT);
 
 (async () => {
   const { srv, base } = await L.serve();
@@ -13,6 +149,13 @@ const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/scientists-fixtur
   console.log(`Browser: ${name}${error ? ' NOT AVAILABLE: ' + error : ''}`);
   if (error) { L.suite('scientists'); L.skip(`${name} NOT RUN (browser not installed)`); L.summary(); srv.close(); return; }
   const vis = (p, s) => p.locator(s).first().isVisible();
+
+  /* tiny VP8 test video recorded from a blank page (no file kept in the repository) */
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'srd-'));
+  const rc = await browser.newContext({ viewport: { width: 320, height: 180 }, recordVideo: { dir: tmp, size: { width: 320, height: 180 } } });
+  const rp = await rc.newPage(); await rp.setContent('<body style="margin:0;background:#245f55"></body>'); await rp.waitForTimeout(2200); await rc.close();
+  const WEBM = fs.readFileSync(path.join(tmp, fs.readdirSync(tmp).find(n => n.endsWith('.webm'))));
+  fs.rmSync(tmp, { recursive: true, force: true });
 
   /* ---------------- real data: empty state ---------------- */
   L.suite('scientists page: shipped data (no profiles yet)');
@@ -62,7 +205,7 @@ const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/scientists-fixtur
     const context = await browser.newContext(ctx || { viewport: { width: 1280, height: 900 } });
     const errors = []; await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
     await context.route('**/data/scientists.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: fixture }));
-    const media = (f) => fs.readFileSync(path.join(__dirname, 'fixtures', f));
+    const media = (f) => f === 'fixture-video.webm' ? WEBM : Buffer.from(FIXTURE_VTT);
     await context.route(/videos\/fixture-(a|creator)\.webm$/, r => r.fulfill({ status: 200, contentType: 'video/webm', body: media('fixture-video.webm') }));
     await context.route(/videos\/fixture-(a|creator)\.vtt$/, r => r.fulfill({ status: 200, contentType: 'text/vtt', body: media('fixture-video.vtt') }));
     await context.route('**/videos/fixture-b-transcript.txt', r => r.fulfill({ status: 200, contentType: 'text/plain', body: 'Loaded transcript one.\n\nLoaded transcript two.' }));
@@ -195,7 +338,16 @@ const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/scientists-fixtur
   L.ok(aff.every(a => /^University\b/.test(a) || /^University/.test(a) || /university/i.test(a)) && /Texas Tech University/.test(html), 'the only institution named is the creator\'s (Texas Tech University), as already stated on the Team page', aff.join(' | '));
   const team = fs.existsSync(path.join(L.ROOT, 'team.html')) ? fs.readFileSync(path.join(L.ROOT, 'team.html'), 'utf8') : '';
   L.ok(/Texas Tech University/.test(team), 'the creator\'s affiliation is confirmed on team.html');
-  L.ok(/ask us to remove their video at any time/i.test(html), 'contributors\' right to request removal is stated on the page');
+  L.ok(/ask us at any time to remove their video, photograph, profile and any related files/i.test(html), 'contributors\' right to request removal (video, photograph, profile, related files) is stated on the page');
+  L.ok(/never upload|Never upload/.test(fs.readFileSync(path.join(L.ROOT, 'docs/SCIENTISTS_GUIDE.md'), 'utf8')) && /PUBLIC/.test(fs.readFileSync(path.join(L.ROOT, 'videos/README.md'), 'utf8')) && /PUBLIC/.test(fs.readFileSync(path.join(L.ROOT, 'images/scientists/README.md'), 'utf8')), 'guide and upload-folder READMEs warn never to upload unapproved material or personal information to the public repository');
+  const guide = fs.readFileSync(path.join(L.ROOT, 'docs/SCIENTISTS_GUIDE.md'), 'utf8');
+  L.ok(/## 7\. Removal procedure/.test(guide) && ['video', 'photograph', 'profile', 'caption', 'transcript', 'poster'].every(w => new RegExp(w, 'i').test(guide.slice(guide.indexOf('## 7.'), guide.indexOf('## 8.')))), 'removal procedure covers video, photograph, profile, captions, transcripts, poster and associated files');
+  L.ok(!/(^|[^_])tests\/(site|scientists)/.test(guide) && /_tests\/scientists\/scientists\.test\.js/.test(guide), 'guide has no outdated test paths');
+  { const stale = fs.existsSync(path.join(L.ROOT, '_tests')); L.ok(stale, 'tests live in _tests/ (never published by GitHub Pages)'); }
+  const walk = (d, out = []) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['.git', 'node_modules', '_tests', 'docs', 'preview', 'release'].includes(e.name)) continue; const f = path.join(d, e.name); if (e.isDirectory()) walk(f, out); else out.push(f); } return out; };
+  const deployed = walk(L.ROOT);
+  L.ok(!deployed.some(f => /fixture/i.test(path.basename(f)) || /FIXTURE (Scientist|Hidden|Broken)/.test(/\.(html|js|json|css|md|txt|vtt)$/.test(f) ? fs.readFileSync(f, 'utf8') : '')), `no fixture file or fictional test profile in any deployable file (${deployed.length} files scanned)`);
+  L.ok(/10\.5281\/zenodo\.23550875/.test(html) && !/zenodo\.23550876/.test(html), 'book PDF link uses the concept DOI, which resolves to the latest published version');
   L.ok(/does not ask children for any personal information/i.test(html) && /Institutional logos are not used/i.test(html) && /does not imply endorsement/i.test(html), 'child-privacy, no-logo and no-endorsement statements are present');
 
   /* ---------------- automated accessibility scan (not a WCAG evaluation) ---------------- */

@@ -1,5 +1,5 @@
 {
-  "about": "TEMPLATE ONLY. Copy ONE object from the list below into the \"scientists\" list of data/scientists.json (add a comma between entries). Replace every <angle-bracket> value with real information that the scientist has approved. Delete lines you do not need (the optional ones). Never publish anything without the scientist's written permission.",
+  "about": "TEMPLATE ONLY. Copy ONE object from the list below into the \"scientists\" list of data/scientists.json (add a comma between entries). Replace every <angle-bracket> value with real information that the scientist has approved. Delete lines you do not need (the optional ones). Never publish anything without the scientist's written permission, and never put unapproved material or personal information in this public repository.",
   "scientistEntry": {
     "id": "<unique-lowercase-id-with-dashes>",
     "permissionConfirmed": false,

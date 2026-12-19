@@ -2,6 +2,15 @@
 
 You do not need to write code. Everything on the page is controlled by one data file, **`data/scientists.json`**, plus the files you upload to the `videos/` and `images/scientists/` folders. You can do all of it in your web browser on GitHub.
 
+> ## STOP: this GitHub repository is public
+> Everything in this repository, including files you later delete, can be read by anyone on the internet, and Git keeps a permanent history. **Never upload, commit or paste into the repository:**
+> - any video, caption, transcript or photograph that the contributor has **not approved in writing** for publication on drosiesworld.com;
+> - **personal information**: email addresses, phone numbers, home or private addresses, consent emails or forms, or anything about children;
+> - unreviewed submissions of any kind.
+>
+> Keep incoming submissions and consent messages in **private storage** (for example a private cloud folder or your email), review them there, and upload a file to GitHub **only at the moment you publish it**, after approval. (The repository ignores local folders named `incoming/`, `submissions/`, `consent/` and `_incoming/` as a safety net, but that does not protect uploads made through the GitHub website. Be careful there.)
+> If something unapproved was uploaded by mistake, follow section 7 immediately (it explains how to remove it from the history too).
+
 ## What controls what
 
 | You want to change | Edit this |
@@ -24,12 +33,13 @@ The page never shows an entry unless it says `"permissionConfirmed": true`. **On
 - [ ] You have captions (.vtt file) or a transcript. Please provide at least one.
 - [ ] Nothing in the video shows or names children.
 - [ ] The affiliation wording is exactly what the scientist gave you.
-- [ ] The scientist knows they can ask for removal at any time (the page says so).
+- [ ] The scientist knows they can ask for removal of their video, photograph, profile and related files at any time (the page says so).
+- [ ] The files you are about to upload are the **approved** versions, and no personal information is in them or in their file names.
 
 ## 2. Add a scientist (step by step)
 
 1. **Prepare the files.** Rename the video to something simple, for example `videos/maria-silva-read-page-12.mp4`. (Videos can also be hosted on YouTube or Vimeo; see "Hosting options" below.)
-2. **Upload the files.** On GitHub open the repository, go to the `videos` folder, choose **Add file, Upload files**, drop the video, caption file (`.vtt`) and optional transcript, then **Commit changes**. Do the same for a photo in `images/scientists/` if permitted.
+2. **Upload the files, only after approval.** (Do not upload anything the scientist has not yet approved; see the warning at the top.) On GitHub open the repository, go to the `videos` folder, choose **Add file, Upload files**, drop the video, caption file (`.vtt`) and optional transcript, then **Commit changes**. Do the same for a photo in `images/scientists/` if permitted.
 3. **Open the template.** Open `data/scientists.template.json` and copy the object under `"scientistEntry"` (from its opening `{` to its closing `}`).
 4. **Paste into the data file.** Open `data/scientists.json`, click the pencil (Edit). Paste inside the square brackets of `"scientists": [ ... ]`. If there is already an entry, put a **comma** between the entries.
 5. **Fill in the values.** Replace each `<angle bracket>` text. Delete the optional lines you do not need. Set `"permissionConfirmed": true` last.
@@ -96,9 +106,31 @@ Other websites are not accepted for security reasons. Videos never play by thems
 
 In `data/scientists.json` under `"filters"`, add the new word to `"topics"` or `"languages"` (keep it in quotes and add commas between items). If you use a topic or language in an entry that is not in the list, it is still added to the filter automatically, but adding it to the list keeps the order tidy.
 
-## 7. Remove or hide an entry
+## 7. Removal procedure (video, photograph, profile and related files)
 
-Change `"permissionConfirmed"` to `false` (hides it, keeps it in the file) or delete the whole entry. Delete the uploaded files from `videos/` too if the scientist asked for removal.
+A contributor may ask at any time to remove their video, photograph, profile and any related files. Do all of the following, then confirm to them by email.
+
+**A. Take it off the live page right away**
+1. Open `data/scientists.json` and **delete the whole entry** for that person (their profile text, bio, affiliation, links, photo path and video entry all live in it). If you need a few minutes, first set `"permissionConfirmed": false`, which hides it instantly.
+2. If they are the creator video, empty the `"creatorVideo"` block instead.
+3. Commit. The page updates in about a minute.
+
+**B. Delete every associated file** (each in its own commit, using the GitHub trash-can button)
+| Look in | For |
+|---|---|
+| `videos/` | their video, caption (`.vtt`/`.srt`), transcript (`.txt`) and poster image |
+| `images/scientists/` | their photograph |
+| anywhere else | any other file you added for them. Search the repository for their name, their institution and their video or photo file names (press `t` on GitHub for file search, or use the repository search box) and remove or edit every match, for example a mention on another page or in the sitemap |
+
+**C. Remove copies outside the repository**
+- Delete or set to private the YouTube or Vimeo video, and any private-drive copies you no longer need to keep. Keep the consent record only as long as needed, in private storage.
+- Tell them that web archives and search engines may keep old copies for a while, and that you can ask search engines to refresh the page.
+
+**D. History: only for material that should never have been public**
+Deleting a file removes it from the live site, but **Git history still contains it and anyone can open an old version on GitHub.** If the material was uploaded without approval, or contains personal information, also ask a technically experienced helper to purge it from history (for example with `git filter-repo` or the BFG tool, followed by a force-push) and to contact GitHub Support to clear cached views. Do this promptly, and do not wait for the next release.
+
+**E. Confirm**
+Open `https://drosiesworld.com/scientists.html?check=1` (the page shows no entry for them), search the site for their name, and reply to the contributor once everything is done.
 
 ## 8. Common mistakes
 
@@ -121,4 +153,4 @@ Opening the page by double-clicking blocks the data file (browser rule). Instead
 
 ## 11. Testing
 
-`node tests/site/scientists.test.js` checks the empty state, the email button and subject, filters, players, validation and mobile layout, using a fictional fixture (`tests/site/fixtures/scientists-fixture.json`) that is never published.
+`node _tests/scientists/scientists.test.js` checks the empty state, the email button and subject, filters, players, video playback, validation, navigation and mobile layout. Its fictional test data lives **only inside that file** (in the `_tests` folder, which GitHub Pages never publishes because folders starting with an underscore are skipped) and the test video is created while the test runs, so no fictional profile or fixture file exists anywhere that is deployed. Needs Node.js and Playwright (`npm i playwright`); optionally `AXE_PATH` for the accessibility scan.
