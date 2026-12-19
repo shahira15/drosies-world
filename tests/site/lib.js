@@ -35,7 +35,7 @@ const PAGES = ['index.html', 'storybook.html', 'discoveries.html', 'life-cycle-g
   'lab/index.html', 'lab-notebook-academy.html', 'letters/index.html', 'scientific-conference.html', 'conference-teacher-guide.html',
   'drosie-genetics-lab/index.html', 'drosie-genetics-lab/teacher/index.html', 'drosie-genetics-lab/teacher/worksheets.html',
   'fruit-fly-biology/index.html', 'fruit-fly-life-cycle-activities/index.html', 'science-activities/index.html', 'teacher-resources/index.html',
-  'team.html', '404.html', 'cite/index.html'];
+  'team.html', '404.html', 'cite/index.html', 'scientists.html'];
 
 /* Optional files that the pages probe for by design (a missing file is the supported default): recorded narration audio/cues. */
 const OPTIONAL = /\/letters\/assets\/audio\/letter-\d+\.(mp3|cues\.json)$/;

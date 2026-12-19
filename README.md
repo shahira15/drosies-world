@@ -62,6 +62,7 @@ All simulations are **simplified models for teaching**. None produces real exper
 | Lab Notebook Academy | `lab-notebook-academy.html` | Practice in keeping a trustworthy notebook. Not a validated electronic lab notebook. |
 | Scientific Conference | `scientific-conference.html` | A ten-chapter simulated conference: a simulated climbing experiment or the learner's own project, graphing, abstract, poster, practice talk, Q&A, certificate (participation only). |
 | Storybook, Letters, Discovery Library, Fruit Fly Biology, Science Activities, Teacher Resources | `storybook.html`, `letters/`, `discoveries.html`, `fruit-fly-biology/`, `science-activities/`, `teacher-resources/` | Reading and reference material, lesson plans and printable sheets. |
+| Scientists Read Drosie | `scientists.html` | An outreach initiative (not a simulation): a gallery of short videos from guest scientists, filterable by topic, participation category and language, driven by `data/scientists.json`. Ships with **no scientist profiles**; entries appear only with the contributor's confirmed permission. How to add videos: [`docs/SCIENTISTS_GUIDE.md`](docs/SCIENTISTS_GUIDE.md). |
 
 ## Installation and running
 
@@ -154,6 +155,7 @@ tools/build_release.py              deterministic release-ZIP builder
 | [`docs/LICENSING_AUDIT.md`](docs/LICENSING_AUDIT.md) | Per-asset licensing audit |
 | [`docs/LICENSING_PROPOSAL.md`](docs/LICENSING_PROPOSAL.md) | **Proposed** (not applied) mixed-license strategy |
 | [`docs/AI_DISCLOSURE.md`](docs/AI_DISCLOSURE.md) | AI-assisted development disclosure |
+| [`docs/SCIENTISTS_GUIDE.md`](docs/SCIENTISTS_GUIDE.md) | How to add scientists and videos (no coding) |
 | [`docs/ARCHIVAL_EDITION.md`](docs/ARCHIVAL_EDITION.md) | Archival edition and its differences from the live site |
 | [`docs/SCIENTIFIC_VERIFICATION_MATRIX.md`](docs/SCIENTIFIC_VERIFICATION_MATRIX.md) | Concept-by-concept verification of the science |
 | [`docs/INDEPENDENT_SCIENTIFIC_REVIEWER_CHECKLIST.md`](docs/INDEPENDENT_SCIENTIFIC_REVIEWER_CHECKLIST.md) | Checklist for an independent reviewer |

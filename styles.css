@@ -46,3 +46,6 @@
 
 /* Fix: elements with the hidden attribute must stay hidden even when a class sets display (home lesson search, Discovery Library filter) */
 [hidden]{display:none!important}
+
+/* Keep the longer main navigation on one line between the burger breakpoint and wide desktops */
+@media(min-width:1181px) and (max-width:1340px){.nav-links{gap:12px}.nav-links>a,.nav-links summary{font-size:12.5px}}

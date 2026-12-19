@@ -75,6 +75,8 @@ def git_files():
     return sorted(p for p in out.decode("utf-8").split("\0") if p)
 
 def is_art(path):
+    if path.lower().endswith((".md", ".txt", ".json")):
+        return False  # documentation placed inside an artwork folder is not artwork
     if path in KEEP_ART_BOTH:
         return False
     if path in ART_EXACT:

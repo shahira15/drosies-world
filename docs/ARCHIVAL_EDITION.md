@@ -4,7 +4,7 @@ This folder is a **self-contained archival edition** of the Drosie's World websi
 
 ## How to use it
 - **Open `index.html`** in a modern browser, or serve the folder with any static server (`python3 -m http.server`). Links are relative, so it works from `file://` and from any folder.
-- **The Drosie Genetics Lab** (`drosie-genetics-lab/index.html`) uses ES modules, which browsers block on `file://`. Serve the folder over HTTP for that one activity.
+- **The Drosie Genetics Lab** (`drosie-genetics-lab/index.html`) uses ES modules, and **Scientists Read Drosie** (`scientists.html`) reads its data file with `fetch`; browsers block both on `file://`. Serve the folder over HTTP for those two pages (the Scientists page shows a short message instead of the gallery on `file://`).
 - No internet connection is needed. **The edition makes no network requests to any third party** (verified by automated tests with every external host blocked; see `docs/TESTING.md`).
 - No data you type or generate leaves your device. Progress is stored only in your browser's local storage.
 
