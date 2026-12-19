@@ -95,3 +95,5 @@
 @media(max-width:900px){.srd-hero-grid,.srd-creator-grid,.srd-guest-grid{grid-template-columns:1fr}.srd-hero-art{min-height:240px;order:-1;max-width:420px;margin-inline:auto;width:100%}.srd-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.srd-filters{padding:14px}.srd-field{min-width:100%}.srd-card{padding:16px}.srd-card-head{align-items:flex-start}.srd-empty{padding:28px 16px}.srd-cta-row .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.srd-frame,.srd-bubble{transform:none}}
+[hidden]{display:none!important}
+#main .eyebrow,#main .section-kicker{color:#9a4f33}

@@ -214,9 +214,10 @@
     initCreator(data.creatorVideo);
     render(); showProblems();
   }
-  function failed() {
+  function failed(why) {
     $('#srd-status').textContent = 'The video gallery could not be loaded.';
     $('#srd-loading').hidden = true; var e = $('#srd-error'); if (e) e.hidden = false;
+    if (why === 'file') { var m = $('#srd-error p'); if (m) m.textContent = 'This page is open directly from a file, and browsers do not allow the gallery data to be read in that mode. Open it from the website, or serve this folder with any web server (for example "python3 -m http.server"), and the gallery will load.'; }
   }
   function wire() {
     ['f-topic', 'f-category', 'f-language'].forEach(function (id) { $('#' + id).addEventListener('change', render); });
@@ -232,6 +233,7 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     wire();
+    if (location.protocol === 'file:') { failed('file'); return; }   // fetch is blocked on file://; explain instead of logging an error
     fetch(DATA_URL, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { $('#srd-loading').hidden = true; start(d); }).catch(failed);
   });
