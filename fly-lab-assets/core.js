@@ -189,7 +189,7 @@ mods.welcome = {
 
 /* ---------------------------------------------------------------- notebook: the same five questions before and after */
 const QUIZ = [
-  { q: 'Which animal is a fruit fly?', options: ['An insect', 'A spider', 'A worm', 'A fish'], correct: 0, why: 'An adult fruit fly is an insect with six legs.' },
+  { q: 'Which kind of animal is a fruit fly?', options: ['An insect', 'A spider', 'A worm', 'A fish'], correct: 0, why: 'An adult fruit fly is an insect with six legs.' },
   { q: 'Which ingredient helps provide proteins and vitamins in typical fly food?', options: ['Plastic', 'Yeast', 'Sand', 'Soap'], correct: 1, why: 'Yeast supplies important nutrients.' },
   { q: 'What comes after a fruit fly egg hatches?', options: ['An adult fly', 'A pupa', 'A larva', 'A butterfly'], correct: 2, why: 'An egg hatches into a first-instar larva.' },
   { q: 'Which stage comes just before an adult fruit fly emerges?', options: ['Egg', 'Pupa', 'First-instar larva', 'Seed'], correct: 1, why: 'The adult emerges from the puparium after metamorphosis.' },
